@@ -14,6 +14,17 @@ import { installPhoneDeviceMode } from '../internal/deviceMode'
 
 let currentConfig: ThemeConfig = readThemeConfigCookie()
 let controller: MaterialThemeController | undefined
+const listeners = new Set<(config: ThemeConfig) => void>()
+
+export function subscribeThemeConfig(
+    listener: (config: ThemeConfig) => void,
+): () => void {
+    listeners.add(listener)
+
+    return () => {
+        listeners.delete(listener)
+    }
+}
 
 export function installTheme() {
     const disposeDeviceMode = installPhoneDeviceMode()
@@ -47,4 +58,8 @@ export function updateTheme(config: Partial<ThemeConfig>): void {
     currentConfig = { seed, mode }
     writeThemeConfigCookie(currentConfig)
     controller?.update(currentConfig)
+
+    for (const listener of listeners) {
+        listener({ ...currentConfig })
+    }
 }

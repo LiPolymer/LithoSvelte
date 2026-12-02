@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte'
   import ButtonGroup from '../ButtonGroup.svelte'
   import GhostButton from '../GhostButton.svelte'
   import IconButton from '../IconButton.svelte'
@@ -9,7 +10,11 @@
     themeConfig,
     type ThemeMode,
   } from './config'
-  import { getThemeConfig, updateTheme } from './index'
+  import {
+    getThemeConfig,
+    subscribeThemeConfig,
+    updateTheme,
+  } from './index'
 
   const initialConfig = getThemeConfig()
 
@@ -17,6 +22,15 @@
   let seedInput: string = seed
   let mode = initialConfig.mode
   let invalid = false
+
+  onMount(() =>
+    subscribeThemeConfig((nextConfig) => {
+      seed = nextConfig.seed
+      seedInput = nextConfig.seed
+      mode = nextConfig.mode
+      invalid = false
+    }),
+  )
 
   const modes: Array<{ value: ThemeMode; label: string; icon: string }> = [
     { value: 'system', label: '跟随系统', icon: 'monitor' },
