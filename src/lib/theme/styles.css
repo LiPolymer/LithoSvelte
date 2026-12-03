@@ -357,7 +357,7 @@
     transition:
             opacity var(--lds-motion-duration-instant)
                 var(--lds-motion-easing-state),
-            visibility 0s linear var(--lds-motion-duration-reveal);
+            visibility 0s linear var(--lds-motion-duration-instant);
 }
 
 .lds-tooltip__surface {
@@ -373,10 +373,10 @@
     transform: scaleX(3%);
     transform-origin: center;
     transition:
-            transform var(--lds-motion-duration-reveal)
-                var(--lds-motion-easing-reveal),
-            border-radius var(--lds-motion-duration-reveal)
-                var(--lds-motion-easing-reveal);
+            transform var(--lds-motion-duration-collapse)
+                var(--lds-motion-easing-collapse),
+            border-radius var(--lds-motion-duration-collapse)
+                var(--lds-motion-easing-shape);
 }
 
 .lds-tooltip__clip {
@@ -387,8 +387,8 @@
         var(--lds-tooltip-padding-inline);
     clip-path: inset(0 50%);
     transition:
-            clip-path var(--lds-motion-duration-reveal)
-                var(--lds-motion-easing-reveal);
+            clip-path var(--lds-motion-duration-collapse)
+                var(--lds-motion-easing-collapse);
 }
 
 .lds-tooltip__content {
@@ -487,16 +487,22 @@
 .lds-tooltip[data-visible='true'] {
     opacity: 1;
     visibility: visible;
-    transition-delay: 0s;
+    transition:
+            opacity 0s linear 0s,
+            visibility 0s linear 0s;
 }
 
 .lds-tooltip[data-visible='true'] > .lds-tooltip__surface {
     border-radius: var(--lds-shape-rest);
     transform: scaleX(100%);
+    transition-duration: var(--lds-motion-duration-reveal);
+    transition-timing-function: var(--lds-motion-easing-reveal);
 }
 
 .lds-tooltip[data-visible='true'] > .lds-tooltip__clip {
     clip-path: inset(0);
+    transition-duration: var(--lds-motion-duration-reveal);
+    transition-timing-function: var(--lds-motion-easing-reveal);
 }
 
 /*menu*/
@@ -511,19 +517,14 @@
 .lds-menu {
     min-width: var(--lds-menu-min-width);
     max-width: min(var(--lds-menu-max-width), calc(100vw - 1rem));
-    opacity: 0;
     visibility: hidden;
     color: var(--color-lds-menu-content);
     font-size: var(--lds-control-font-size);
     pointer-events: none;
-    transition:
-            opacity var(--lds-motion-duration-settle)
-                var(--lds-motion-easing-state),
-            visibility 0s linear var(--lds-motion-duration-collapse);
+    transition: visibility 0s linear var(--lds-motion-duration-collapse);
 }
 
 .lds-menu[data-revealed='true'] {
-    opacity: 1;
     visibility: visible;
     pointer-events: auto;
     transition-delay: 0s;
@@ -561,7 +562,7 @@
 
 .lds-menu[data-placement='top'] > .lds-menu__surface,
 .lds-menu[data-placement='bottom'] > .lds-menu__surface {
-    transform: scaleY(0.03);
+    transform: scaleY(0);
 }
 
 .lds-menu[data-placement='top'] > .lds-menu__surface {
@@ -574,7 +575,7 @@
 
 .lds-menu[data-placement='left'] > .lds-menu__surface,
 .lds-menu[data-placement='right'] > .lds-menu__surface {
-    transform: scaleX(0.03);
+    transform: scaleX(0);
 }
 
 .lds-menu[data-placement='left'] > .lds-menu__surface {
@@ -1928,13 +1929,19 @@
 
 /*toolbar*/
 .lds-toolbar {
+    --lds-toolbar-item-radius: calc(0.25 * var(--lds-control-font-size));
+
     display: inline-flex;
     width: fit-content;
     max-width: 100%;
     gap: var(--lds-toolbar-gap);
     padding: var(--lds-toolbar-padding);
     border: 0.1rem solid var(--color-lds-toolbar-border);
-    border-radius: var(--lds-shape-hover-soft);
+    border-radius: calc(
+        var(--lds-toolbar-item-radius)
+        + var(--lds-toolbar-padding)
+        + 0.1rem
+    );
     background: var(--color-lds-toolbar-surface);
     isolation: isolate;
 }
@@ -1957,6 +1964,60 @@
 
 .lds-toolbar .lds-btn {
     position: relative;
+}
+
+.lds-toolbar > :is(
+    .lds-btn,
+    .lds-tooltip-anchor > .lds-btn,
+    .lds-menu-anchor > .lds-btn,
+    .lds-popover-anchor > .lds-btn
+) {
+    border-radius: var(--lds-toolbar-item-radius);
+}
+
+.lds-toolbar > :is(
+    .lds-btn--ghost,
+    .lds-tooltip-anchor > .lds-btn--ghost,
+    .lds-menu-anchor > .lds-btn--ghost,
+    .lds-popover-anchor > .lds-btn--ghost,
+    .lds-btn--tonal,
+    .lds-tooltip-anchor > .lds-btn--tonal,
+    .lds-menu-anchor > .lds-btn--tonal,
+    .lds-popover-anchor > .lds-btn--tonal
+):not(:disabled):hover {
+    border-radius: var(--lds-shape-hover-compact);
+}
+
+.lds-toolbar > :is(
+    .lds-btn,
+    .lds-tooltip-anchor > .lds-btn,
+    .lds-menu-anchor > .lds-btn,
+    .lds-popover-anchor > .lds-btn
+):not(:disabled):active,
+.lds-toolbar > :is(
+    .lds-btn,
+    .lds-tooltip-anchor > .lds-btn,
+    .lds-menu-anchor > .lds-btn,
+    .lds-popover-anchor > .lds-btn
+):not(:disabled)[data-demo-state='pressed'] {
+    border-radius: var(--lds-shape-pressed);
+}
+
+.lds-toolbar > .lds-button-group {
+    border-radius: var(--lds-toolbar-item-radius);
+}
+
+.lds-toolbar > .lds-button-group > .lds-btn:first-child:not(:active):not([data-demo-state='pressed']),
+.lds-toolbar > .lds-button-group > .lds-button-group__divider:first-child + .lds-btn:not(:active):not([data-demo-state='pressed']),
+.lds-toolbar > .lds-button-group > :is(.lds-tooltip-anchor, .lds-menu-anchor, .lds-popover-anchor):first-child > .lds-btn:not(:active):not([data-demo-state='pressed']) {
+    border-start-start-radius: var(--lds-toolbar-item-radius);
+    border-end-start-radius: var(--lds-toolbar-item-radius);
+}
+
+.lds-toolbar > .lds-button-group > .lds-btn:last-child:not(:active):not([data-demo-state='pressed']),
+.lds-toolbar > .lds-button-group > :is(.lds-tooltip-anchor, .lds-menu-anchor, .lds-popover-anchor):last-child > .lds-btn:not(:active):not([data-demo-state='pressed']) {
+    border-start-end-radius: var(--lds-toolbar-item-radius);
+    border-end-end-radius: var(--lds-toolbar-item-radius);
 }
 
 .lds-toolbar .lds-btn:not(:disabled):hover,
@@ -2189,6 +2250,8 @@
 
 .lds-list-item__actions .lds-toolbar,
 .lds-data-table__actions-cell .lds-toolbar {
+    --lds-toolbar-item-radius: var(--lds-shape-rest);
+
     gap: 0;
     padding: 0;
     border: 0;
@@ -3425,9 +3488,4 @@
     .lds-split-pane__separator::after {
         transition: none;
     }
-}
-
-
-
-.heroText {
 }
