@@ -13,6 +13,7 @@ export type GallerySectionId =
   | 'card'
   | 'navigation'
   | 'menu'
+  | 'popover'
   | 'dialog'
   | 'split-pane'
 
@@ -221,8 +222,19 @@ export const gallerySections: readonly GallerySectionMeta[] = [
     ],
   },
   {
-    id: 'dialog',
+    id: 'popover',
     index: '14',
+    group: 'overlays',
+    groupLabel: '浮层与布局',
+    title: '弹层',
+    navLabel: '弹层',
+    icon: 'comment-dots',
+    summary: '锚点浮层、自定义内容面板与声明式关闭。',
+    components: ['Popover', 'PopoverClose'],
+  },
+  {
+    id: 'dialog',
+    index: '15',
     group: 'overlays',
     groupLabel: '浮层与布局',
     title: '对话框',
@@ -233,7 +245,7 @@ export const gallerySections: readonly GallerySectionMeta[] = [
   },
   {
     id: 'split-pane',
-    index: '15',
+    index: '16',
     group: 'overlays',
     groupLabel: '浮层与布局',
     title: '分割面板',
@@ -273,7 +285,7 @@ export const galleryGroups: readonly GalleryGroupMeta[] = [
     id: 'overlays',
     label: '浮层与布局',
     icon: 'sidebar',
-    items: ['menu', 'dialog', 'split-pane'],
+    items: ['menu', 'popover', 'dialog', 'split-pane'],
   },
 ] as const
 

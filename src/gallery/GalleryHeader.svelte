@@ -5,6 +5,8 @@
     GhostButton,
     Icon,
     IconButton,
+    Popover,
+    PopoverClose,
     TonalButton,
     Tooltip,
     type ThemeConfig,
@@ -39,8 +41,6 @@
   }: GalleryHeaderProps = $props()
 
   let themeOpen = $state(false)
-  let themeAnchor = $state<HTMLDivElement>()
-  let themeTrigger = $state<HTMLDivElement>()
 
   let currentMeta = $derived(sectionById[activeSection])
   let modeIcon = $derived(
@@ -51,53 +51,10 @@
         : 'monitor',
   )
 
-  function toggleThemePopover() {
-    themeOpen = !themeOpen
-  }
-
-  function closeThemePopover(restoreFocus = false) {
-    if (!themeOpen) return
-    themeOpen = false
-
-    if (restoreFocus) {
-      queueMicrotask(() => {
-        themeTrigger?.querySelector('button')?.focus()
-      })
-    }
-  }
-
   function handleOpenTokenOverview() {
-    closeThemePopover()
+    themeOpen = false
     onGoOverview()
   }
-
-  $effect(() => {
-    if (!themeOpen) return
-
-    function handlePointerdown(event: PointerEvent) {
-      const target = event.target
-      if (target instanceof Node && themeAnchor?.contains(target)) {
-        return
-      }
-
-      closeThemePopover(false)
-    }
-
-    function handleKeydown(event: KeyboardEvent) {
-      if (event.key !== 'Escape' || event.defaultPrevented) return
-
-      event.preventDefault()
-      closeThemePopover(true)
-    }
-
-    window.addEventListener('pointerdown', handlePointerdown, true)
-    window.addEventListener('keydown', handleKeydown)
-
-    return () => {
-      window.removeEventListener('pointerdown', handlePointerdown, true)
-      window.removeEventListener('keydown', handleKeydown)
-    }
-  })
 </script>
 
 <header class="gallery-header" bind:offsetHeight={headerHeight}>
@@ -168,15 +125,20 @@
       </ButtonGroup>
     </div>
 
-    <div bind:this={themeAnchor} class="gallery-theme-anchor">
-      <div bind:this={themeTrigger}>
+    <Popover
+      bind:open={themeOpen}
+      id="gallery-theme-workbench-popover"
+      label="主题与动态配色工作台"
+      placement="bottom"
+      align="end"
+      gap={8}
+      class="gallery-theme-popover"
+    >
+      {#snippet trigger()}
         <Tooltip content="打开主题与种子色工作台" disabled={themeOpen}>
           <TonalButton
             class="gallery-theme-trigger"
-            aria-expanded={themeOpen}
-            aria-controls="gallery-theme-workbench-popover"
             aria-label={`主题设置：${theme.seed}，外观 ${theme.mode}`}
-            onclick={toggleThemePopover}
           >
             <span
               class="gallery-theme-trigger__dot"
@@ -192,33 +154,25 @@
             />
           </TonalButton>
         </Tooltip>
+      {/snippet}
+
+      <div class="gallery-theme-popover__content">
+        <header class="gallery-theme-popover__head">
+          <div>
+            <strong>动态配色</strong>
+            <small>种子色与外观模式</small>
+          </div>
+          <PopoverClose>
+            <IconButton icon="close" label="关闭主题工作台" />
+          </PopoverClose>
+        </header>
+
+        <ThemeWorkbench
+          {theme}
+          onOpenTokenOverview={handleOpenTokenOverview}
+        />
       </div>
-
-      {#if themeOpen}
-        <section
-          id="gallery-theme-workbench-popover"
-          class="gallery-theme-popover"
-          aria-label="主题与动态配色工作台"
-        >
-          <header class="gallery-theme-popover__head">
-            <div>
-              <strong>动态配色</strong>
-              <small>种子色与外观模式</small>
-            </div>
-            <IconButton
-              icon="close"
-              label="关闭主题工作台"
-              onclick={() => closeThemePopover(true)}
-            />
-          </header>
-
-          <ThemeWorkbench
-            {theme}
-            onOpenTokenOverview={handleOpenTokenOverview}
-          />
-        </section>
-      {/if}
-    </div>
+    </Popover>
   </div>
 </header>
 
@@ -313,10 +267,6 @@
     font-size: 0.78rem;
   }
 
-  .gallery-theme-anchor {
-    position: relative;
-  }
-
   :global(.gallery-theme-trigger) {
     min-height: var(--lds-control-min-height-compact);
     padding-inline: 0.55rem;
@@ -345,25 +295,30 @@
     transform: rotate(180deg);
   }
 
-  .gallery-theme-popover {
-    position: absolute;
-    z-index: 850;
-    top: calc(100% + 0.45rem);
-    right: 0;
-    display: grid;
+  :global(.gallery-theme-popover.lds-popover) {
     width: min(23rem, calc(100vw - 1.25rem));
-    gap: 0.75rem;
+  }
+
+  :global(.gallery-theme-popover.lds-popover > .lds-popover__clip) {
     padding: 0.9rem;
-    border: 0.1rem solid var(--color-lds-tooltip-border);
-    border-radius: var(--radius-lds-md);
+  }
+
+  .gallery-theme-popover__content {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .gallery-theme-popover__content :global(.theme-seed-picker) {
+    border-color: color-mix(
+      in srgb,
+      var(--md-sys-color-primary) 12%,
+      transparent
+    );
     background: color-mix(
       in srgb,
-      var(--md-sys-color-surface) 92%,
-      var(--md-sys-color-secondary) 8%
+      var(--md-sys-color-primary) 4%,
+      transparent
     );
-    box-shadow: 0 0.9rem 2.4rem var(--color-lds-dialog-shadow);
-    -webkit-backdrop-filter: blur(var(--lds-tooltip-backdrop-blur));
-    backdrop-filter: blur(var(--lds-tooltip-backdrop-blur));
   }
 
   .gallery-theme-popover__head {

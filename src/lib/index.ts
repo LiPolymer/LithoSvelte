@@ -25,6 +25,8 @@ export { default as NavigationTree } from './NavigationTree.svelte'
 export { default as NavigationTreeItem } from './NavigationTreeItem.svelte'
 export { default as NavigationRail } from './NavigationRail.svelte'
 export { default as NavigationRailItem } from './NavigationRailItem.svelte'
+export { default as Popover } from './Popover.svelte'
+export { default as PopoverClose } from './PopoverClose.svelte'
 export { default as PrimaryButton } from './PrimaryButton.svelte'
 export { default as Radio } from './Radio.svelte'
 export { default as RadioGroup } from './RadioGroup.svelte'
@@ -85,6 +87,11 @@ export type { NavigationTreeProps } from './NavigationTree.svelte'
 export type { NavigationTreeItemProps } from './NavigationTreeItem.svelte'
 export type { NavigationRailProps } from './NavigationRail.svelte'
 export type { NavigationRailItemProps } from './NavigationRailItem.svelte'
+export type {
+  PopoverInitialFocus,
+  PopoverProps,
+} from './Popover.svelte'
+export type { PopoverCloseProps } from './PopoverClose.svelte'
 export type { PrimaryButtonProps } from './PrimaryButton.svelte'
 export type { RadioProps } from './Radio.svelte'
 export type {
@@ -128,6 +135,10 @@ export type {
 } from './menuContext'
 export type { NavigationTreeValue } from './navigationTreeContext'
 export type { NavigationRailValue } from './navigationRailContext'
+export type {
+  PopoverOpenChangeDetails,
+  PopoverOpenChangeReason,
+} from './popoverContext'
 export type { ListboxOption, ListboxValue } from './listbox'
 export type { RadioValue } from './radioGroupContext'
 export type { TabsOrientation, TabsValue } from './tabsContext'

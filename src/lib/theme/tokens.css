@@ -23,6 +23,7 @@
     --lds-motion-duration-fast: 100ms;
     --lds-motion-duration-settle: 120ms;
     --lds-motion-duration-menu-reveal: 180ms;
+    --lds-motion-duration-popover-reveal: 200ms;
     --lds-motion-duration-tree-reveal: 180ms;
     --lds-motion-duration-navigation-rail-reveal: 240ms;
     --lds-motion-duration-navigation-rail-branch-reveal:
@@ -93,6 +94,9 @@
     --lds-menu-label-padding-block-end: 0.2rem;
     --lds-menu-separator-margin-block: 0.2rem;
     --lds-menu-separator-margin-inline: 0.35rem;
+    --lds-popover-padding: 0.75rem;
+    --lds-popover-max-width: 24rem;
+    --lds-popover-max-height: 28rem;
     --lds-dialog-width-compact: 24rem;
     --lds-dialog-width: 32rem;
     --lds-dialog-width-wide: 44rem;
@@ -290,6 +294,10 @@
     --lds-menu-separator-margin-block: 0.15rem;
     --lds-menu-separator-margin-inline: 0.25rem;
 
+    --lds-popover-padding: 0.55rem;
+    --lds-popover-max-width: 22rem;
+    --lds-popover-max-height: 24rem;
+
     --lds-dialog-width-compact: 22rem;
     --lds-dialog-width: 28rem;
     --lds-dialog-width-wide: 40rem;
@@ -475,6 +483,11 @@
     --color-lds-menu-hover: var(--color-lds-listbox-option-hover);
     --color-lds-menu-checked: color-mix(in srgb, var(--md-sys-color-primary) 9%, transparent);
     --color-lds-menu-danger-hover: color-mix(in srgb, var(--md-sys-color-error) 8%, transparent);
+
+    --color-lds-popover-surface: var(--color-lds-menu-surface);
+    --color-lds-popover-content: var(--color-lds-menu-content);
+    --color-lds-popover-border: var(--color-lds-menu-border);
+    --color-lds-popover-shadow: var(--color-lds-menu-shadow);
 
     --color-lds-dialog-backdrop: color-mix(in srgb, var(--md-sys-color-shadow) 30%, transparent);
     --color-lds-dialog-surface: color-mix(in srgb, var(--md-sys-color-secondary) 6%, var(--md-sys-color-surface));

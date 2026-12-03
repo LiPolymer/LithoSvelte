@@ -33,6 +33,7 @@
   import MenuSection from './gallery/sections/MenuSection.svelte'
   import NavigationSection from './gallery/sections/NavigationSection.svelte'
   import OverviewSection from './gallery/sections/OverviewSection.svelte'
+  import PopoverSection from './gallery/sections/PopoverSection.svelte'
   import SelectionSection from './gallery/sections/SelectionSection.svelte'
   import SplitPaneSection from './gallery/sections/SplitPaneSection.svelte'
   import TextFieldSection from './gallery/sections/TextFieldSection.svelte'
@@ -400,6 +401,8 @@
     <NavigationSection />
   {:else if id === 'menu'}
     <MenuSection />
+  {:else if id === 'popover'}
+    <PopoverSection />
   {:else if id === 'dialog'}
     <DialogSection />
   {:else if id === 'split-pane'}
