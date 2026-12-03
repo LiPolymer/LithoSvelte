@@ -85,6 +85,7 @@
   const componentId = $props.id()
   let menuId = $derived(id ?? `${componentId}-menu`)
   let menuElement = $state<HTMLDivElement>()
+  let overlayElement = $state<HTMLDivElement>()
   let surfaceElement = $state<HTMLDivElement>()
   let triggerElement = $state<HTMLElement | null>(null)
   let positioned = $state(false)
@@ -99,13 +100,38 @@
   let triggerAttributes:
     | Map<string, string | null>
     | undefined
+  const submenus = new Map<string, () => void>()
 
   let present = $derived(open || closing)
 
+  function closeSubmenus(exceptId?: string) {
+    for (const [subId, closeSelf] of submenus) {
+      if (subId !== exceptId) closeSelf()
+    }
+  }
+
   setMenuContext({
+    get isOpen() {
+      return open
+    },
+    get depth() {
+      return 0
+    },
+    get overlayElement() {
+      return overlayElement
+    },
     close(details, restoreFocus = true) {
       closeMenu(details, restoreFocus)
     },
+    registerSubmenu(subId, closeSelf) {
+      submenus.set(subId, closeSelf)
+      return () => {
+        if (submenus.get(subId) === closeSelf) {
+          submenus.delete(subId)
+        }
+      }
+    },
+    closeSubmenus,
   })
 
   function resolveTrigger(
@@ -227,6 +253,7 @@
     if (!open && !closing) return
 
     const shouldNotify = open
+    closeSubmenus()
     restoreFocusAfterClose = restoreFocus
     revealed = false
     needsInitialFocus = false
@@ -543,6 +570,7 @@
   {@render trigger()}
 
   <Overlay
+    bind:element={overlayElement}
     {open}
     {present}
     restoreFocus={false}

@@ -645,9 +645,15 @@
 }
 
 .lds-menu__item:not(:disabled):hover,
-.lds-menu__item:not(:disabled):focus {
+.lds-menu__item:not(:disabled):focus,
+.lds-menu__item:not(:disabled)[data-submenu-open='true'] {
     border-radius: var(--lds-shape-hover-compact);
     background: var(--color-lds-menu-hover);
+}
+
+.lds-menu__sub-arrow {
+    margin-inline-start: auto;
+    color: var(--color-lds-menu-muted);
 }
 
 .lds-menu__item:not(:disabled):focus-visible {

@@ -75,10 +75,12 @@
     if (
       !event.defaultPrevented &&
       event.pointerType !== 'touch' &&
-      !event.currentTarget.disabled &&
-      document.activeElement !== event.currentTarget
+      !event.currentTarget.disabled
     ) {
-      event.currentTarget.focus({ preventScroll: true })
+      menuContext.closeSubmenus()
+      if (document.activeElement !== event.currentTarget) {
+        event.currentTarget.focus({ preventScroll: true })
+      }
     }
   }
 </script>

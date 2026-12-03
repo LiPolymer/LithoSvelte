@@ -8,6 +8,7 @@ export type MenuOpenChangeReason =
   | 'select'
   | 'tab'
   | 'trigger'
+  | 'submenu'
 
 export type MenuOpenChangeDetails = {
   reason: MenuOpenChangeReason
@@ -15,10 +16,16 @@ export type MenuOpenChangeDetails = {
 }
 
 export type MenuContext = {
+  readonly isOpen: boolean
+  readonly depth: number
+  readonly overlayElement: HTMLDivElement | undefined
   close: (
     details: MenuOpenChangeDetails,
     restoreFocus?: boolean,
   ) => void
+  registerSubmenu: (id: string, closeSelf: () => void) => () => void
+  closeSubmenus: (exceptId?: string) => void
+  cancelPendingClose?: () => void
 }
 
 export type MenuRadioGroupContext = {

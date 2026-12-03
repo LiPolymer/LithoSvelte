@@ -11,6 +11,7 @@
     MenuRadioGroup,
     MenuRadioItem,
     MenuSeparator,
+    MenuSub,
     TonalButton,
     type MenuValue,
   } from '../../lib'
@@ -26,6 +27,7 @@
   title="命令菜单与对齐方向"
   hints={[
     { keys: '↑ ↓ / Home / End', label: '移动菜单项' },
+    { keys: '→ / ←', label: '展开与收起子菜单' },
     { keys: '键入文字', label: '快速检索' },
     { keys: 'Esc / Tab', label: '关闭菜单' },
   ]}
@@ -70,11 +72,37 @@
             <Icon name="pencil" size={14} />
           {/snippet}
         </MenuItem>
-        <MenuItem label="导出" shortcut="Ctrl E" disabled>
+        <MenuSub label="导出为">
           {#snippet leading()}
             <Icon name="download" size={14} />
           {/snippet}
-        </MenuItem>
+          <MenuItem
+            label="JSON 配置"
+            onclick={() => (menuActivity = '已导出 JSON')}
+          />
+          <MenuItem
+            label="CSV 表格"
+            onclick={() => (menuActivity = '已导出 CSV')}
+          />
+          <MenuSeparator />
+          <MenuSub label="设计令牌">
+            <MenuItem
+              label="CSS 变量"
+              onclick={() => (menuActivity = '已导出 CSS 变量')}
+            />
+            <MenuItem
+              label="Tailwind v4 主题"
+              onclick={() => (menuActivity = '已导出 Tailwind 主题')}
+            />
+          </MenuSub>
+        </MenuSub>
+
+        <MenuSub label="移动到" disabled>
+          {#snippet leading()}
+            <Icon name="folder-o" size={14} />
+          {/snippet}
+          <MenuItem label="不会显示" />
+        </MenuSub>
 
         <MenuSeparator />
         <MenuLabel>显示选项</MenuLabel>
