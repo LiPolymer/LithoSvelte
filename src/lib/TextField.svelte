@@ -1,7 +1,8 @@
 <script lang="ts">
-  import { onDestroy } from 'svelte'
+  import { onDestroy, type Snippet } from 'svelte'
   import type { HTMLInputAttributes } from 'svelte/elements'
   import FieldShell from './FieldShell.svelte'
+  import Icon from './Icon.svelte'
 
   type InputKeyboardEvent = KeyboardEvent & {
     currentTarget: EventTarget & HTMLInputElement
@@ -20,8 +21,13 @@
     readonly?: boolean
     required?: boolean
     type?: HTMLInputAttributes['type']
+    leading?: Snippet
+    trailing?: Snippet
+    clearable?: boolean
+    clearLabel?: string
     commitOnEnter?: boolean
     oncommit?: (value: any) => void
+    onclear?: () => void
   }
 
   let {
@@ -34,8 +40,13 @@
     readonly = false,
     required = false,
     type = 'text',
+    leading,
+    trailing,
+    clearable = false,
+    clearLabel = 'Clear',
     commitOnEnter = false,
     oncommit,
+    onclear,
     id: inputId,
     'aria-describedby': ariaDescribedBy,
     'aria-invalid': ariaInvalid,
@@ -49,6 +60,11 @@
   let committing = $state(false)
   let commitTimer: ReturnType<typeof setTimeout> | undefined
 
+  let hasValue = $derived(
+    value !== undefined && value !== null && String(value).length > 0,
+  )
+  let showClear = $derived(clearable && !disabled && !readonly && hasValue)
+
   let rootClass = $derived(
     [
       'lds-text-field',
@@ -56,6 +72,8 @@
       disabled && 'lds-text-field--disabled',
       readonly && 'lds-text-field--readonly',
       committing && 'lds-text-field--committing',
+      leading && 'lds-text-field--has-leading',
+      (trailing || clearable) && 'lds-text-field--has-trailing',
       className,
     ]
       .filter(Boolean)
@@ -88,6 +106,15 @@
     }, 100)
   }
 
+  function handleClear(event: MouseEvent) {
+    event.preventDefault()
+    if (disabled || readonly) return
+
+    value = ''
+    onclear?.()
+    inputElement?.focus()
+  }
+
   onDestroy(() => {
     if (commitTimer !== undefined) {
       clearTimeout(commitTimer)
@@ -109,6 +136,12 @@
   partPrefix="lds-text-field"
 >
   {#snippet children(field)}
+    {#if leading}
+      <span class="lds-text-field__affix lds-text-field__leading">
+        {@render leading()}
+      </span>
+    {/if}
+
     <input
       {...attributes}
       id={field.id}
@@ -123,5 +156,22 @@
       aria-invalid={field.invalid}
       aria-describedby={field.describedBy}
     />
+
+    {#if showClear}
+      <button
+        type="button"
+        class="lds-text-field__clear"
+        aria-label={clearLabel}
+        onclick={handleClear}
+      >
+        <Icon name="close" size="var(--lds-field-icon-size)" />
+      </button>
+    {/if}
+
+    {#if trailing}
+      <span class="lds-text-field__affix lds-text-field__trailing">
+        {@render trailing()}
+      </span>
+    {/if}
   {/snippet}
 </FieldShell>

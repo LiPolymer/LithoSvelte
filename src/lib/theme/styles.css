@@ -3217,10 +3217,15 @@
 }
 
 /*text field*/
+.lds-text-field .lds-field__control {
+    gap: var(--lds-control-gap);
+}
+
 .lds-text-field__input {
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
+    flex: 1;
     padding-block: var(--lds-field-padding-block);
     border: 0;
     outline: 0;
@@ -3230,6 +3235,58 @@
     font-family: inherit;
     font-size: var(--lds-control-font-size);
     line-height: 1.25;
+}
+
+.lds-text-field__affix {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--lds-field-meta-font-size);
+    line-height: 1;
+    user-select: none;
+}
+
+.lds-text-field__clear {
+    display: inline-flex;
+    flex: none;
+    width: var(--lds-field-toggle-size);
+    height: var(--lds-field-toggle-size);
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--lds-shape-rest);
+    outline: 0;
+    color: var(--md-sys-color-on-surface-variant);
+    background: transparent;
+    cursor: pointer;
+    transition:
+            border-radius var(--lds-motion-duration-fast)
+                var(--lds-motion-easing-shape),
+            background-color var(--lds-motion-duration-fast)
+                var(--lds-motion-easing-state),
+            color var(--lds-motion-duration-fast)
+                var(--lds-motion-easing-state),
+            transform var(--lds-motion-duration-fast)
+                var(--lds-motion-easing-spring);
+}
+
+.lds-text-field__clear:hover {
+    border-radius: var(--lds-shape-hover-compact);
+    color: var(--md-sys-color-on-surface);
+    background: var(--color-lds-state-hover);
+}
+
+.lds-text-field__clear:active {
+    border-radius: var(--lds-shape-pressed);
+    transform: scale(0.92);
+}
+
+.lds-text-field__clear:focus-visible {
+    outline: 0.1rem solid var(--color-lds-selection-focus-ring);
+    outline-offset: 0.08rem;
 }
 
 .lds-text-field__input::placeholder {
@@ -3251,6 +3308,62 @@
 
 .lds-text-field--disabled .lds-text-field__input {
     cursor: not-allowed;
+}
+
+/*textarea*/
+.lds-textarea .lds-field__control {
+    align-items: stretch;
+    padding: 0;
+}
+
+.lds-textarea__input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: calc(var(--lds-control-min-height) * 1.65);
+    padding: var(--lds-field-padding-block) var(--lds-field-padding-inline);
+    border: 0;
+    outline: 0;
+    color: var(--md-sys-color-on-surface);
+    background: transparent;
+    caret-color: var(--md-sys-color-primary);
+    font-family: inherit;
+    font-size: var(--lds-control-font-size);
+    line-height: 1.45;
+}
+
+.lds-textarea--resize-none .lds-textarea__input {
+    resize: none;
+}
+
+.lds-textarea--resize-vertical .lds-textarea__input {
+    resize: vertical;
+}
+
+.lds-textarea--resize-horizontal .lds-textarea__input {
+    resize: horizontal;
+}
+
+.lds-textarea--resize-both .lds-textarea__input {
+    resize: both;
+}
+
+.lds-textarea__input::placeholder {
+    color: var(--md-sys-color-on-surface-variant);
+    opacity: 0.55;
+}
+
+.lds-textarea.lds-textarea--committing:not(.lds-textarea--disabled):not(
+        .lds-textarea--readonly
+    )
+    .lds-field__control:focus-within {
+    border-radius: var(--lds-shape-pressed);
+    transform: scale(0.99);
+}
+
+.lds-textarea--disabled .lds-textarea__input {
+    cursor: not-allowed;
+    resize: none;
 }
 
 /*select*/
@@ -3540,6 +3653,11 @@
     --lds-tag-remove-size: var(--lds-control-min-height-touch);
 }
 
+:where(:root[data-lds-device='phone']) .lds-text-field__clear {
+    width: 2rem;
+    height: 2rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .lds-btn,
     .lds-checkbox__box,
@@ -3560,6 +3678,7 @@
     .lds-data-table__actions-cell .lds-toolbar,
     .lds-data-table__sort-button,
     .lds-field__control,
+    .lds-text-field__clear,
     .lds-tooltip,
     .lds-tooltip__surface,
     .lds-tooltip__clip,
