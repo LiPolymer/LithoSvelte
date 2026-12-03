@@ -97,8 +97,9 @@
   <DemoStage
     title="内联提示 (Alert)"
     hints={[
-      { keys: '5 种动态色调', label: '不硬编码 success / warning' },
-      { keys: 'soft / outline', label: '低饱和填充与描边变体' },
+      { keys: 'soft (默认)', label: '无外框纯低饱和底色' },
+      { keys: 'quote', label: '左侧色条引用式提示' },
+      { keys: 'emphasized / outline', label: '带边框强调与透明描边' },
     ]}
   >
     {#snippet meta()}
@@ -108,31 +109,32 @@
     {/snippet}
 
     <div class="alert-stack">
-      <Alert tone="neutral" title="中性信息">
-        保持低饱和低对比 chrome，把阅读焦点留给标题与正文信息。
+      <Alert tone="neutral" title="默认无框 (soft · neutral)">
+        移除外框作为默认样式，保持低饱和低对比 chrome，把阅读焦点留给标题与正文信息。
       </Alert>
 
-      <Alert tone="primary" title="主要提示" variant="soft">
-        动态配色会随主题种子自动推导，适合强调当前上下文的核心指引。
+      <Alert tone="primary" title="主要提示 (soft · primary)">
+        动态配色随主题种子自动推导，适合承载常规上下文引导。
       </Alert>
 
-      <Alert tone="secondary" title="次要说明" variant="outline">
-        描边变体适合放在已有填充背景的卡片或侧边工作区中。
+      <Alert tone="tertiary" variant="quote" title="引用色条 (quote · tertiary)">
+        无四周外框，左侧一条独立语义色条提供清晰的视觉锚点，适合文档说明与注意事项。
       </Alert>
 
-      <Alert tone="tertiary" title="第三色提示">
-        用于区别于主色的平行提醒，避免依赖固定黄绿色语义。
+      <Alert tone="secondary" variant="outline" title="描边变体 (outline · secondary)">
+        透明背景配轻描边，适合嵌在已有填充色的卡片或侧边工作区中。
       </Alert>
 
       {#if bannerOpen}
         <Alert
           tone="error"
-          title="连接校验失败"
+          variant="emphasized"
+          title="强调变体 · 连接校验失败 (emphasized · error)"
           dismissible
           dismissLabel="关闭错误提示"
           bind:open={bannerOpen}
         >
-          目标端点返回 503，系统将在 30 秒后自动重试，或手动立即检查配置。
+          填充底色叠加语义外框用于高优先级提醒：目标端点返回 503，系统将在 30 秒后自动重试。
           {#snippet actions()}
             <TonalButton onclick={() => fireToast('primary')}>
               立即重试

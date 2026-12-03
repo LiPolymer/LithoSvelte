@@ -919,18 +919,24 @@
 .lds-alert {
     --lds-alert-accent: var(--color-lds-badge-neutral-content);
     --lds-alert-bg: var(--color-lds-badge-neutral);
+    --lds-alert-quote-bg: color-mix(
+        in srgb,
+        var(--color-lds-badge-neutral) 55%,
+        transparent
+    );
     --lds-alert-border-color: color-mix(
         in srgb,
         var(--color-lds-badge-neutral-border) 60%,
         transparent
     );
 
+    position: relative;
     display: flex;
     min-width: 0;
     align-items: flex-start;
     gap: var(--lds-alert-gap);
     padding: var(--lds-alert-padding-block) var(--lds-alert-padding-inline);
-    border: 0.1rem solid var(--lds-alert-border-color);
+    border: 0.1rem solid transparent;
     border-radius: var(--lds-shape-rest);
     color: var(--color-lds-alert-content);
     background: var(--lds-alert-bg);
@@ -939,6 +945,11 @@
 .lds-alert--primary {
     --lds-alert-accent: var(--color-lds-badge-primary-content);
     --lds-alert-bg: var(--color-lds-badge-primary);
+    --lds-alert-quote-bg: color-mix(
+        in srgb,
+        var(--md-sys-color-primary) 5%,
+        transparent
+    );
     --lds-alert-border-color: color-mix(
         in srgb,
         var(--color-lds-badge-primary-border) 32%,
@@ -949,6 +960,11 @@
 .lds-alert--secondary {
     --lds-alert-accent: var(--color-lds-badge-secondary-content);
     --lds-alert-bg: var(--color-lds-badge-secondary);
+    --lds-alert-quote-bg: color-mix(
+        in srgb,
+        var(--md-sys-color-secondary) 5%,
+        transparent
+    );
     --lds-alert-border-color: color-mix(
         in srgb,
         var(--color-lds-badge-secondary-border) 32%,
@@ -959,6 +975,11 @@
 .lds-alert--tertiary {
     --lds-alert-accent: var(--color-lds-badge-tertiary-content);
     --lds-alert-bg: var(--color-lds-badge-tertiary);
+    --lds-alert-quote-bg: color-mix(
+        in srgb,
+        var(--md-sys-color-tertiary) 5%,
+        transparent
+    );
     --lds-alert-border-color: color-mix(
         in srgb,
         var(--color-lds-badge-tertiary-border) 32%,
@@ -969,6 +990,11 @@
 .lds-alert--error {
     --lds-alert-accent: var(--color-lds-badge-error-content);
     --lds-alert-bg: var(--color-lds-badge-error);
+    --lds-alert-quote-bg: color-mix(
+        in srgb,
+        var(--md-sys-color-error) 4.5%,
+        transparent
+    );
     --lds-alert-border-color: color-mix(
         in srgb,
         var(--color-lds-badge-error-border) 42%,
@@ -976,8 +1002,30 @@
     );
 }
 
+.lds-alert--emphasized {
+    border-color: var(--lds-alert-border-color);
+}
+
 .lds-alert--outline {
+    border-color: var(--lds-alert-border-color);
     background: transparent;
+}
+
+.lds-alert--quote {
+    padding-inline-start: calc(var(--lds-alert-padding-inline) + 0.35rem);
+    border-color: transparent;
+    background: var(--lds-alert-quote-bg);
+}
+
+.lds-alert--quote::before {
+    position: absolute;
+    inset-block: 0.3rem;
+    inset-inline-start: 0.25rem;
+    width: 0.2rem;
+    border-radius: 999px;
+    background: var(--lds-alert-accent);
+    content: "";
+    pointer-events: none;
 }
 
 .lds-alert__icon {

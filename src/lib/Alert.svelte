@@ -10,7 +10,7 @@
     | 'tertiary'
     | 'error'
 
-  export type AlertVariant = 'soft' | 'outline'
+  export type AlertVariant = 'soft' | 'emphasized' | 'quote' | 'outline'
 
   export type AlertProps = Omit<
     HTMLAttributes<HTMLDivElement>,
