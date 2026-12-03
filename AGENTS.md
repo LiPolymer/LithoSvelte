@@ -56,8 +56,13 @@
 ## Current component foundation
 
 - Buttons: Primary, Tonal, Ghost, IconButton, and ButtonGroup.
-- Inputs: Checkbox, Radio/RadioGroup, Switch, TextField, Select, and searchable
-  Combobox. TextField, Select, and Combobox share FieldShell.
+- Inputs: Checkbox, Radio/RadioGroup, Switch, TextField (with leading/trailing
+  affixes and optional clearable action), Textarea, Select, and searchable
+  Combobox. TextField, Textarea, Select, and Combobox share FieldShell.
+- Feedback and loading: Alert for inline status banners, ToastRegion with
+  `createToaster` / `toast` for non-blocking notifications, Spinner for
+  lightweight indeterminate loading indicators, and Progress for determinate or
+  indeterminate progress bars.
 - Dense action and collection primitives: Icon, Tooltip, Toolbar,
   ToolbarSeparator, List/ListItem, and DataTable/DataTableRow. DataTableSelectAll
   supplies its multiple-selection header control.
@@ -70,15 +75,15 @@
   top-level destinations, and Tabs/Tab/TabPanel for peer views.
 - SplitPane is the resizable layout primitive for side-by-side or stacked work
   regions, with percentage binding and an accessible keyboard separator.
-- Compact floating actions: Menu/MenuItem, MenuLabel, MenuSeparator,
-  MenuCheckboxItem, and MenuRadioGroup/MenuRadioItem.
+- Compact floating actions and panels: Menu/MenuItem, MenuLabel, MenuSeparator,
+  MenuSub (nested submenus), MenuCheckboxItem, MenuRadioGroup/MenuRadioItem,
+  and generic non-menu Popover/PopoverClose.
 - Dialog is the modal work-surface primitive with compact/default/wide sizes,
   named structural snippets, initial-focus policy, focus containment, exit
   presence, and composable DialogClose actions. AlertDialog derives stricter
   confirmation semantics from the same foundation.
-- FloatingLayer and Overlay are internal infrastructure used by Tooltip and
-  Menu/Dialog, and reserved for future Popover components rather than
-  consumer-facing components.
+- FloatingLayer and Overlay are internal infrastructure used by Tooltip,
+  Menu/MenuSub, Popover, and Dialog rather than consumer-facing components.
 - ThemeSeedPicker is built from Litho controls and remains the live dynamic
   color probe. Its Color, Hex, and Appearance editors share one compact row;
   Appearance is an options ButtonGroup of labeled IconButtons with Tooltips.
@@ -423,6 +428,23 @@
   controls only where they provide unique platform behavior, such as
   `<input type="color">`.
 
+- Floating surfaces (Menu, MenuSub, Popover, ListboxPopup, and Tooltip) open
+  without an entry opacity fade so their clip-path and surface-scale reveal
+  reads crisp and physical. Tooltip intentionally keeps a fast exit opacity fade
+  so its unscaled arrow dismisses cleanly without trailing; its underlying
+  surface/clip collapse uses the shared fast collapse duration.
+- MenuSub portals its FloatingLayer into the owning Menu Overlay without
+  registering a separate blocking Overlay in `overlayStack`, so pointers travel
+  smoothly across nested levels while clicking outside still dismisses the
+  entire menu tree and Escape closes only the focused submenu level.
+- Popover reuses Overlay, FloatingLayer, and the pure clip-path reveal motion
+  for non-menu anchored panels (such as the Gallery theme workbench), with
+  configurable `initialFocus` and composable `PopoverClose` actions.
+- Alert and Toast reuse Badge's seed-safe semantic tones (`neutral`, `primary`,
+  `secondary`, `tertiary`, `error`) without hardcoding success/warning names.
+  Toast items pause auto-dismiss while hovered or focused and reveal via
+  vertical clip expansion without entry opacity fade.
+
 ## Working rules
 
 - Preserve intentional user changes and unrelated worktree modifications.
@@ -444,7 +466,7 @@
 
 1. Review the Control Gallery shell at desktop and narrow widths, including
    independent panel scrolling, density switching, and catalog navigation.
-2. Review the compact Menu prototype, then add nested submenus and a generic
-   non-menu Popover only where real use cases require them.
+2. Add automated interaction tests (e.g. Vitest/Playwright) covering roving
+   focus, overlay stacking, nested submenus, IME handling, and focus restoration.
 3. Revisit GitLab-style animated icons later; do not add the Vue-based
    `@gitlab/ui` dependency merely for them.
