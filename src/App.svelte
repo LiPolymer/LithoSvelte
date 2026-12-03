@@ -6,6 +6,7 @@
     NavigationTree,
     NavigationTreeItem,
     SplitPane,
+    ToastRegion,
     type NavigationTreeValue,
     type ThemeConfig,
   } from './lib'
@@ -28,6 +29,7 @@
   import ChoiceFieldsSection from './gallery/sections/ChoiceFieldsSection.svelte'
   import DataTableSection from './gallery/sections/DataTableSection.svelte'
   import DialogSection from './gallery/sections/DialogSection.svelte'
+  import FeedbackSection from './gallery/sections/FeedbackSection.svelte'
   import FormCompositionSection from './gallery/sections/FormCompositionSection.svelte'
   import ListSection from './gallery/sections/ListSection.svelte'
   import MenuSection from './gallery/sections/MenuSection.svelte'
@@ -405,6 +407,8 @@
     <PopoverSection />
   {:else if id === 'dialog'}
     <DialogSection />
+  {:else if id === 'feedback'}
+    <FeedbackSection />
   {:else if id === 'split-pane'}
     <SplitPaneSection />
   {/if}
@@ -555,6 +559,8 @@
       </main>
     {/snippet}
   </SplitPane>
+
+  <ToastRegion label="Controls Gallery 通知" />
 </div>
 
 <style>

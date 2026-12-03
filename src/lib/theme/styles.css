@@ -909,6 +909,335 @@
     transition-timing-function: var(--lds-motion-easing-reveal);
 }
 
+/*alert*/
+.lds-alert {
+    --lds-alert-accent: var(--color-lds-badge-neutral-content);
+    --lds-alert-bg: var(--color-lds-badge-neutral);
+    --lds-alert-border-color: color-mix(
+        in srgb,
+        var(--color-lds-badge-neutral-border) 60%,
+        transparent
+    );
+
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    gap: var(--lds-alert-gap);
+    padding: var(--lds-alert-padding-block) var(--lds-alert-padding-inline);
+    border: 0.1rem solid var(--lds-alert-border-color);
+    border-radius: var(--lds-shape-rest);
+    color: var(--color-lds-alert-content);
+    background: var(--lds-alert-bg);
+}
+
+.lds-alert--primary {
+    --lds-alert-accent: var(--color-lds-badge-primary-content);
+    --lds-alert-bg: var(--color-lds-badge-primary);
+    --lds-alert-border-color: color-mix(
+        in srgb,
+        var(--color-lds-badge-primary-border) 32%,
+        transparent
+    );
+}
+
+.lds-alert--secondary {
+    --lds-alert-accent: var(--color-lds-badge-secondary-content);
+    --lds-alert-bg: var(--color-lds-badge-secondary);
+    --lds-alert-border-color: color-mix(
+        in srgb,
+        var(--color-lds-badge-secondary-border) 32%,
+        transparent
+    );
+}
+
+.lds-alert--tertiary {
+    --lds-alert-accent: var(--color-lds-badge-tertiary-content);
+    --lds-alert-bg: var(--color-lds-badge-tertiary);
+    --lds-alert-border-color: color-mix(
+        in srgb,
+        var(--color-lds-badge-tertiary-border) 32%,
+        transparent
+    );
+}
+
+.lds-alert--error {
+    --lds-alert-accent: var(--color-lds-badge-error-content);
+    --lds-alert-bg: var(--color-lds-badge-error);
+    --lds-alert-border-color: color-mix(
+        in srgb,
+        var(--color-lds-badge-error-border) 42%,
+        transparent
+    );
+}
+
+.lds-alert--outline {
+    background: transparent;
+}
+
+.lds-alert__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    margin-block-start: 0.12em;
+    color: var(--lds-alert-accent);
+}
+
+.lds-alert__body {
+    display: grid;
+    min-width: 0;
+    flex: 1;
+    gap: 0.2rem;
+}
+
+.lds-alert__title {
+    color: var(--color-lds-alert-content);
+    font-size: var(--lds-alert-title-font-size);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.lds-alert__content {
+    color: var(--color-lds-alert-muted);
+    font-size: var(--lds-alert-content-font-size);
+    line-height: 1.45;
+}
+
+.lds-alert__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-block-start: 0.35rem;
+}
+
+.lds-alert__dismiss,
+.lds-toast__dismiss {
+    display: inline-flex;
+    flex: none;
+    width: var(--lds-alert-dismiss-size);
+    height: var(--lds-alert-dismiss-size);
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--lds-shape-rest);
+    outline: 0;
+    color: var(--color-lds-alert-muted);
+    background: transparent;
+    cursor: pointer;
+    transition:
+            border-radius var(--lds-motion-duration-fast)
+                var(--lds-motion-easing-shape),
+            background-color var(--lds-motion-duration-fast)
+                var(--lds-motion-easing-state),
+            color var(--lds-motion-duration-fast)
+                var(--lds-motion-easing-state),
+            transform var(--lds-motion-duration-fast)
+                var(--lds-motion-easing-spring);
+}
+
+.lds-alert__dismiss:hover,
+.lds-toast__dismiss:hover {
+    border-radius: var(--lds-shape-hover-compact);
+    color: var(--color-lds-alert-content);
+    background: var(--color-lds-state-hover);
+}
+
+.lds-alert__dismiss:active,
+.lds-toast__dismiss:active {
+    border-radius: var(--lds-shape-pressed);
+    transform: scale(0.92);
+}
+
+.lds-alert__dismiss:focus-visible,
+.lds-toast__dismiss:focus-visible {
+    outline: 0.1rem solid var(--color-lds-selection-focus-ring);
+    outline-offset: 0.08rem;
+}
+
+/*toast*/
+.lds-toast-region {
+    position: fixed;
+    z-index: var(--lds-layer-toast);
+    display: flex;
+    flex-direction: column;
+    width: min(var(--lds-toast-width), calc(100vw - var(--lds-toast-viewport-padding) * 2));
+    pointer-events: none;
+}
+
+.lds-toast-region--bottom-end {
+    right: var(--lds-toast-viewport-padding);
+    bottom: var(--lds-toast-viewport-padding);
+}
+
+.lds-toast-region--bottom-center {
+    bottom: var(--lds-toast-viewport-padding);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.lds-toast-region--top-end {
+    top: var(--lds-toast-viewport-padding);
+    right: var(--lds-toast-viewport-padding);
+    flex-direction: column-reverse;
+}
+
+.lds-toast-region--top-center {
+    top: var(--lds-toast-viewport-padding);
+    left: 50%;
+    flex-direction: column-reverse;
+    transform: translateX(-50%);
+}
+
+.lds-toast-slot {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition:
+            grid-template-rows var(--lds-motion-duration-collapse)
+                var(--lds-motion-easing-collapse),
+            margin-block-start var(--lds-motion-duration-collapse)
+                var(--lds-motion-easing-collapse);
+}
+
+.lds-toast-slot[data-revealed='true'] {
+    grid-template-rows: 1fr;
+    margin-block-start: var(--lds-toast-gap);
+    transition-duration: var(--lds-motion-duration-toast-reveal);
+    transition-timing-function: var(--lds-motion-easing-reveal);
+}
+
+.lds-toast-slot__inner {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.lds-toast {
+    --lds-toast-accent: var(--color-lds-badge-neutral-content);
+    --lds-toast-border-color: var(--color-lds-toast-border);
+
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: var(--lds-toast-padding-block) var(--lds-toast-padding-inline);
+    border: 0.1rem solid var(--lds-toast-border-color);
+    border-radius: var(--lds-shape-rest);
+    color: var(--color-lds-toast-content);
+    background: var(--color-lds-toast-surface);
+    box-shadow: 0 0.5rem 1.4rem var(--color-lds-toast-shadow);
+    -webkit-backdrop-filter: blur(var(--lds-tooltip-backdrop-blur));
+    backdrop-filter: blur(var(--lds-tooltip-backdrop-blur));
+    pointer-events: auto;
+}
+
+.lds-toast--primary {
+    --lds-toast-accent: var(--color-lds-badge-primary-content);
+    --lds-toast-border-color: color-mix(
+        in srgb,
+        var(--color-lds-badge-primary-border) 38%,
+        var(--color-lds-toast-border)
+    );
+}
+
+.lds-toast--secondary {
+    --lds-toast-accent: var(--color-lds-badge-secondary-content);
+    --lds-toast-border-color: color-mix(
+        in srgb,
+        var(--color-lds-badge-secondary-border) 38%,
+        var(--color-lds-toast-border)
+    );
+}
+
+.lds-toast--tertiary {
+    --lds-toast-accent: var(--color-lds-badge-tertiary-content);
+    --lds-toast-border-color: color-mix(
+        in srgb,
+        var(--color-lds-badge-tertiary-border) 38%,
+        var(--color-lds-toast-border)
+    );
+}
+
+.lds-toast--error {
+    --lds-toast-accent: var(--color-lds-badge-error-content);
+    --lds-toast-border-color: color-mix(
+        in srgb,
+        var(--color-lds-badge-error-border) 48%,
+        var(--color-lds-toast-border)
+    );
+}
+
+.lds-toast__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    margin-block-start: 0.12em;
+    color: var(--lds-toast-accent);
+}
+
+.lds-toast__body {
+    display: grid;
+    min-width: 0;
+    flex: 1;
+    gap: 0.12rem;
+}
+
+.lds-toast__title {
+    font-size: var(--lds-toast-title-font-size);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.lds-toast__description {
+    margin: 0;
+    color: var(--color-lds-toast-muted);
+    font-size: var(--lds-toast-description-font-size);
+    line-height: 1.4;
+}
+
+.lds-toast__action {
+    flex: none;
+    align-self: center;
+    padding: 0.25rem 0.5rem;
+    border: 0;
+    border-radius: var(--lds-shape-rest);
+    outline: 0;
+    color: var(--color-lds-primary-content);
+    background: var(--color-lds-primary);
+    font-family: inherit;
+    font-size: var(--lds-toast-description-font-size);
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+            border-radius var(--lds-motion-duration-fast)
+                var(--lds-motion-easing-shape),
+            background-color var(--lds-motion-duration-fast)
+                var(--lds-motion-easing-state),
+            transform var(--lds-motion-duration-fast)
+                var(--lds-motion-easing-spring);
+}
+
+.lds-toast__action:hover {
+    border-radius: var(--lds-shape-hover-compact);
+    background: var(--color-lds-primary-hover);
+}
+
+.lds-toast__action:active {
+    border-radius: var(--lds-shape-pressed);
+    transform: scale(0.95);
+}
+
+.lds-toast__action:focus-visible {
+    outline: 0.1rem solid var(--color-lds-selection-focus-ring);
+    outline-offset: 0.08rem;
+}
+
+.lds-toast__dismiss {
+    width: var(--lds-toast-dismiss-size);
+    height: var(--lds-toast-dismiss-size);
+}
+
 /*badge*/
 .lds-badge {
     display: inline-flex;
@@ -3658,6 +3987,11 @@
     height: 2rem;
 }
 
+:where(:root[data-lds-device='phone']) :is(.lds-alert__dismiss, .lds-toast__dismiss) {
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .lds-btn,
     .lds-checkbox__box,
@@ -3693,6 +4027,10 @@
     .lds-popover,
     .lds-popover__surface,
     .lds-popover__clip,
+    .lds-alert__dismiss,
+    .lds-toast-slot,
+    .lds-toast__action,
+    .lds-toast__dismiss,
     .lds-menu__item,
     .lds-menu__indicator .lds-icon,
     .lds-menu__radio-mark,

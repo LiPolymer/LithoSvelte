@@ -15,6 +15,7 @@ export type GallerySectionId =
   | 'menu'
   | 'popover'
   | 'dialog'
+  | 'feedback'
   | 'split-pane'
 
 export type GalleryGroupId =
@@ -244,8 +245,19 @@ export const gallerySections: readonly GallerySectionMeta[] = [
     components: ['Dialog', 'AlertDialog', 'DialogClose'],
   },
   {
-    id: 'split-pane',
+    id: 'feedback',
     index: '16',
+    group: 'overlays',
+    groupLabel: '浮层与布局',
+    title: '反馈与提示',
+    navLabel: '反馈与提示',
+    icon: 'notifications',
+    summary: '内联提示横幅与非阻塞轻提示队列。',
+    components: ['Alert', 'ToastRegion', 'toast'],
+  },
+  {
+    id: 'split-pane',
+    index: '17',
     group: 'overlays',
     groupLabel: '浮层与布局',
     title: '分割面板',
@@ -285,7 +297,7 @@ export const galleryGroups: readonly GalleryGroupMeta[] = [
     id: 'overlays',
     label: '浮层与布局',
     icon: 'sidebar',
-    items: ['menu', 'popover', 'dialog', 'split-pane'],
+    items: ['menu', 'popover', 'dialog', 'feedback', 'split-pane'],
   },
 ] as const
 

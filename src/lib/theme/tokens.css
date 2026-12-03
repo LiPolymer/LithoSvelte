@@ -24,6 +24,7 @@
     --lds-motion-duration-settle: 120ms;
     --lds-motion-duration-menu-reveal: 180ms;
     --lds-motion-duration-popover-reveal: 200ms;
+    --lds-motion-duration-toast-reveal: 220ms;
     --lds-motion-duration-tree-reveal: 180ms;
     --lds-motion-duration-navigation-rail-reveal: 240ms;
     --lds-motion-duration-navigation-rail-branch-reveal:
@@ -178,6 +179,27 @@
     --lds-layer-floating-base: 900;
     --lds-layer-popover: var(--lds-layer-floating-base);
     --lds-layer-tooltip: calc(var(--lds-layer-floating-base) + 100);
+    --lds-layer-toast: calc(var(--lds-layer-floating-base) + 150);
+
+    --lds-alert-padding-inline: 0.75rem;
+    --lds-alert-padding-block: 0.6rem;
+    --lds-alert-gap: 0.55rem;
+    --lds-alert-icon-size: 1rem;
+    --lds-alert-dismiss-size: 1.5rem;
+    --lds-alert-dismiss-icon-size: 0.75rem;
+    --lds-alert-title-font-size: 0.85rem;
+    --lds-alert-content-font-size: 0.78rem;
+
+    --lds-toast-width: 22rem;
+    --lds-toast-viewport-padding: 1rem;
+    --lds-toast-gap: 0.45rem;
+    --lds-toast-padding-inline: 0.75rem;
+    --lds-toast-padding-block: 0.6rem;
+    --lds-toast-icon-size: 0.95rem;
+    --lds-toast-dismiss-size: 1.5rem;
+    --lds-toast-dismiss-icon-size: 0.75rem;
+    --lds-toast-title-font-size: 0.82rem;
+    --lds-toast-description-font-size: 0.74rem;
 
     --lds-toolbar-gap: 0.2rem;
     --lds-toolbar-padding: 0.2rem;
@@ -310,6 +332,26 @@
     --lds-dialog-actions-padding-block: 0.55rem;
     --lds-dialog-title-font-size: 0.9375rem;
     --lds-dialog-description-font-size: 0.6875rem;
+
+    --lds-alert-padding-inline: 0.55rem;
+    --lds-alert-padding-block: 0.45rem;
+    --lds-alert-gap: 0.4rem;
+    --lds-alert-icon-size: 0.875rem;
+    --lds-alert-dismiss-size: 1.25rem;
+    --lds-alert-dismiss-icon-size: 0.6875rem;
+    --lds-alert-title-font-size: 0.78rem;
+    --lds-alert-content-font-size: 0.72rem;
+
+    --lds-toast-width: 20rem;
+    --lds-toast-viewport-padding: 0.75rem;
+    --lds-toast-gap: 0.35rem;
+    --lds-toast-padding-inline: 0.55rem;
+    --lds-toast-padding-block: 0.45rem;
+    --lds-toast-icon-size: 0.875rem;
+    --lds-toast-dismiss-size: 1.25rem;
+    --lds-toast-dismiss-icon-size: 0.6875rem;
+    --lds-toast-title-font-size: 0.76rem;
+    --lds-toast-description-font-size: 0.6875rem;
 
     --lds-badge-min-height: 1.125rem;
     --lds-badge-padding-inline: 0.2rem;
@@ -512,6 +554,15 @@
     --color-lds-badge-error: color-mix(in srgb, var(--md-sys-color-error) 8%, transparent);
     --color-lds-badge-error-content: var(--md-sys-color-error);
     --color-lds-badge-error-border: var(--md-sys-color-error);
+
+    --color-lds-alert-content: var(--md-sys-color-on-surface);
+    --color-lds-alert-muted: var(--md-sys-color-on-surface-variant);
+
+    --color-lds-toast-surface: color-mix(in srgb, var(--md-sys-color-secondary) 9%, var(--md-sys-color-surface));
+    --color-lds-toast-border: var(--color-lds-menu-border);
+    --color-lds-toast-shadow: var(--color-lds-dialog-shadow);
+    --color-lds-toast-content: var(--md-sys-color-on-surface);
+    --color-lds-toast-muted: var(--md-sys-color-on-surface-variant);
 
     --color-lds-card-subtle: color-mix(in srgb, var(--md-sys-color-secondary) 5%, transparent);
     --color-lds-card-filled: color-mix(in srgb, var(--md-sys-color-secondary) 8%, var(--md-sys-color-surface));
