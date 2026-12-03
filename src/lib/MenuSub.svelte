@@ -28,6 +28,7 @@
     | 'id'
     | 'onclick'
     | 'onkeydown'
+    | 'onpointerenter'
     | 'onpointerleave'
     | 'onpointermove'
     | 'role'
@@ -51,11 +52,15 @@
     ) => void
     onclick?: HTMLButtonAttributes['onclick']
     onkeydown?: HTMLButtonAttributes['onkeydown']
+    onpointerenter?: HTMLButtonAttributes['onpointerenter']
     onpointermove?: HTMLButtonAttributes['onpointermove']
     onpointerleave?: HTMLButtonAttributes['onpointerleave']
   }
 
   const ITEM_SELECTOR = '[role^="menuitem"]:not(:disabled)'
+  const HOVER_OPEN_DELAY = 240
+  const HOVER_CLOSE_DELAY = 180
+  const HOVER_CLICK_GRACE = 280
 
   let {
     label,
@@ -72,6 +77,7 @@
     onopenchange,
     onclick: userOnclick,
     onkeydown: userOnkeydown,
+    onpointerenter: userOnpointerenter,
     onpointermove: userOnpointermove,
     onpointerleave: userOnpointerleave,
     ...attributes
@@ -95,6 +101,9 @@
   let needsInitialFocus = false
   let pendingInitialFocus: 'first' | 'last' = 'first'
   let wasOpen = false
+  let openedBy: 'hover' | 'click' | 'keyboard' | null = null
+  let openedAt = 0
+  let suppressedHoverOpen = false
   let openTimer: ReturnType<typeof setTimeout> | undefined
   let closeTimer: ReturnType<typeof setTimeout> | undefined
   let typeaheadTimer: ReturnType<typeof setTimeout> | undefined
@@ -147,6 +156,8 @@
     close(details, restoreFocus = true) {
       clearOpenTimer()
       clearCloseTimer()
+      openedBy = null
+      suppressedHoverOpen = false
       open = false
       closing = false
       revealed = false
@@ -194,6 +205,7 @@
   }
 
   function openSubmenu(
+    source: 'hover' | 'click' | 'keyboard',
     focusItems: boolean,
     details: MenuOpenChangeDetails,
   ) {
@@ -203,6 +215,8 @@
     clearCloseTimer()
     parentMenu.closeSubmenus(componentId)
     closing = false
+    openedBy = source
+    openedAt = performance.now()
 
     if (open) {
       if (focusItems) focusInitialItem('first')
@@ -224,6 +238,7 @@
     clearOpenTimer()
     clearCloseTimer()
     closeNestedSubmenus()
+    openedBy = null
 
     if (!open && !closing) return
 
@@ -250,8 +265,10 @@
     clearCloseTimer()
     closeTimer = setTimeout(() => {
       closeTimer = undefined
-      closeSubmenu({ reason: 'submenu' }, false)
-    }, 160)
+      if (openedBy === 'hover') {
+        closeSubmenu({ reason: 'submenu' }, false)
+      }
+    }, HOVER_CLOSE_DELAY)
   }
 
   function handleSurfaceTransitionend(event: TransitionEvent) {
@@ -270,11 +287,30 @@
     userOnclick?.(event)
     if (event.defaultPrevented || disabled) return
 
-    if (open) {
-      closeSubmenu({ reason: 'trigger', originalEvent: event }, false)
-    } else {
-      openSubmenu(false, { reason: 'trigger', originalEvent: event })
+    clearOpenTimer()
+    clearCloseTimer()
+
+    if (!open) {
+      suppressedHoverOpen = false
+      openSubmenu('click', false, {
+        reason: 'trigger',
+        originalEvent: event,
+      })
+      return
     }
+
+    // If hover just opened the submenu right before the user clicked,
+    // promote it to click-opened instead of immediately collapsing it.
+    if (
+      openedBy === 'hover' &&
+      performance.now() - openedAt < HOVER_CLICK_GRACE
+    ) {
+      openedBy = 'click'
+      return
+    }
+
+    suppressedHoverOpen = true
+    closeSubmenu({ reason: 'trigger', originalEvent: event }, false)
   }
 
   function handleTriggerKeydown(event: SubTriggerKeyboardEvent) {
@@ -289,7 +325,43 @@
     ) {
       event.preventDefault()
       event.stopPropagation()
-      openSubmenu(true, { reason: 'trigger', originalEvent: event })
+      suppressedHoverOpen = false
+      openSubmenu('keyboard', true, {
+        reason: 'trigger',
+        originalEvent: event,
+      })
+    }
+  }
+
+  function handleTriggerPointerenter(
+    event: PointerEvent & { currentTarget: EventTarget & HTMLButtonElement },
+  ) {
+    userOnpointerenter?.(event)
+    if (event.defaultPrevented || disabled || event.pointerType === 'touch') {
+      return
+    }
+
+    cancelPendingClose()
+    parentMenu.closeSubmenus(componentId)
+
+    const focusInsideSubmenu =
+      menuElement &&
+      document.activeElement instanceof Node &&
+      menuElement.contains(document.activeElement)
+    if (!focusInsideSubmenu && document.activeElement !== event.currentTarget) {
+      event.currentTarget.focus({ preventScroll: true })
+    }
+
+    if (!open && !suppressedHoverOpen && openTimer === undefined) {
+      openTimer = setTimeout(() => {
+        openTimer = undefined
+        if (parentMenu.isOpen && !disabled && !suppressedHoverOpen && !open) {
+          openSubmenu('hover', false, {
+            reason: 'submenu',
+            originalEvent: event,
+          })
+        }
+      }, HOVER_OPEN_DELAY)
     }
   }
 
@@ -302,19 +374,13 @@
     }
 
     cancelPendingClose()
-    parentMenu.closeSubmenus(componentId)
 
-    if (document.activeElement !== event.currentTarget) {
+    const focusInsideSubmenu =
+      menuElement &&
+      document.activeElement instanceof Node &&
+      menuElement.contains(document.activeElement)
+    if (!focusInsideSubmenu && document.activeElement !== event.currentTarget) {
       event.currentTarget.focus({ preventScroll: true })
-    }
-
-    if (!open && openTimer === undefined) {
-      openTimer = setTimeout(() => {
-        openTimer = undefined
-        if (parentMenu.isOpen && !disabled) {
-          openSubmenu(false, { reason: 'submenu', originalEvent: event })
-        }
-      }, 110)
     }
   }
 
@@ -325,7 +391,10 @@
     if (event.defaultPrevented || event.pointerType === 'touch') return
 
     clearOpenTimer()
-    if (open) scheduleHoverClose()
+    suppressedHoverOpen = false
+    if (open && openedBy === 'hover') {
+      scheduleHoverClose()
+    }
   }
 
   function handleSubmenuPointerenter(event: PointerEvent) {
@@ -335,7 +404,9 @@
 
   function handleSubmenuPointerleave(event: PointerEvent) {
     if (event.pointerType === 'touch') return
-    if (open) scheduleHoverClose()
+    if (open && openedBy === 'hover') {
+      scheduleHoverClose()
+    }
   }
 
   function getItemText(item: HTMLElement) {
@@ -451,6 +522,8 @@
       clearOpenTimer()
       clearCloseTimer()
       closeNestedSubmenus()
+      openedBy = null
+      suppressedHoverOpen = false
       open = false
       closing = false
       revealed = false
@@ -554,6 +627,7 @@
   data-submenu-open={open}
   onclick={handleTriggerClick}
   onkeydown={handleTriggerKeydown}
+  onpointerenter={handleTriggerPointerenter}
   onpointermove={handleTriggerPointermove}
   onpointerleave={handleTriggerPointerleave}
 >

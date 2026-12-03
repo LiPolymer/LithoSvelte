@@ -57,7 +57,8 @@
   let x = $state(0)
   let y = $state(0)
   let arrowOffset = $state(0)
-  let resolvedPlacement = $state<FloatingPlacement>('bottom')
+  let measuredPlacement = $state<FloatingPlacement | null>(null)
+  let resolvedPlacement = $derived(measuredPlacement ?? placement)
   let stackOrder = $state(0)
 
   let resolvedStyle = $derived(
@@ -135,7 +136,7 @@
       x = position.x
       y = position.y
       arrowOffset = position.arrowOffset
-      resolvedPlacement = position.placement
+      measuredPlacement = position.placement
       positioned = true
     }
 
