@@ -29,9 +29,11 @@ export { default as NavigationRailItem } from './NavigationRailItem.svelte'
 export { default as Popover } from './Popover.svelte'
 export { default as PopoverClose } from './PopoverClose.svelte'
 export { default as PrimaryButton } from './PrimaryButton.svelte'
+export { default as Progress } from './Progress.svelte'
 export { default as Radio } from './Radio.svelte'
 export { default as RadioGroup } from './RadioGroup.svelte'
 export { default as Select } from './Select.svelte'
+export { default as Spinner } from './Spinner.svelte'
 export { default as SplitPane } from './SplitPane.svelte'
 export { default as Switch } from './Switch.svelte'
 export { default as Tag } from './Tag.svelte'
@@ -97,12 +99,22 @@ export type {
 } from './Popover.svelte'
 export type { PopoverCloseProps } from './PopoverClose.svelte'
 export type { PrimaryButtonProps } from './PrimaryButton.svelte'
+export type {
+  ProgressProps,
+  ProgressSize,
+  ProgressTone,
+} from './Progress.svelte'
 export type { RadioProps } from './Radio.svelte'
 export type {
   RadioGroupOrientation,
   RadioGroupProps,
 } from './RadioGroup.svelte'
 export type { SelectProps } from './Select.svelte'
+export type {
+  SpinnerProps,
+  SpinnerSize,
+  SpinnerTone,
+} from './Spinner.svelte'
 export type {
   SplitPaneChangeDetails,
   SplitPaneChangeReason,

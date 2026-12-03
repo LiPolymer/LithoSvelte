@@ -201,6 +201,15 @@
     --lds-toast-title-font-size: 0.82rem;
     --lds-toast-description-font-size: 0.74rem;
 
+    --lds-spinner-size-sm: 0.875rem;
+    --lds-spinner-size-md: 1.125rem;
+    --lds-spinner-size-lg: 1.5rem;
+
+    --lds-progress-height-sm: 0.25rem;
+    --lds-progress-height-md: 0.4rem;
+    --lds-progress-gap: 0.3rem;
+    --lds-progress-meta-font-size: 0.75rem;
+
     --lds-toolbar-gap: 0.2rem;
     --lds-toolbar-padding: 0.2rem;
     --lds-toolbar-separator-inset: 0.35rem;
@@ -352,6 +361,15 @@
     --lds-toast-dismiss-icon-size: 0.6875rem;
     --lds-toast-title-font-size: 0.76rem;
     --lds-toast-description-font-size: 0.6875rem;
+
+    --lds-spinner-size-sm: 0.75rem;
+    --lds-spinner-size-md: 1rem;
+    --lds-spinner-size-lg: 1.35rem;
+
+    --lds-progress-height-sm: 0.2rem;
+    --lds-progress-height-md: 0.32rem;
+    --lds-progress-gap: 0.22rem;
+    --lds-progress-meta-font-size: 0.6875rem;
 
     --lds-badge-min-height: 1.125rem;
     --lds-badge-padding-inline: 0.2rem;
@@ -563,6 +581,9 @@
     --color-lds-toast-shadow: var(--color-lds-dialog-shadow);
     --color-lds-toast-content: var(--md-sys-color-on-surface);
     --color-lds-toast-muted: var(--md-sys-color-on-surface-variant);
+
+    --color-lds-spinner-track: color-mix(in srgb, currentColor 18%, transparent);
+    --color-lds-progress-track: color-mix(in srgb, var(--md-sys-color-secondary) 14%, transparent);
 
     --color-lds-card-subtle: color-mix(in srgb, var(--md-sys-color-secondary) 5%, transparent);
     --color-lds-card-filled: color-mix(in srgb, var(--md-sys-color-secondary) 8%, var(--md-sys-color-surface));

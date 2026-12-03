@@ -6,6 +6,8 @@
     GhostButton,
     Icon,
     PrimaryButton,
+    Progress,
+    Spinner,
     ToastRegion,
     TonalButton,
     createToaster,
@@ -19,6 +21,25 @@
   let toastPlacement = $state<ToastPlacement>('bottom-end')
   let toastCount = $state(0)
   let lastToastEvent = $state('等待触发')
+  let buildProgress = $state(64)
+  let saving = $state(false)
+
+  function adjustProgress(delta: number) {
+    buildProgress = Math.min(100, Math.max(0, buildProgress + delta))
+  }
+
+  function simulateSave() {
+    if (saving) return
+    saving = true
+    setTimeout(() => {
+      saving = false
+      toast({
+        tone: 'primary',
+        title: '保存完成',
+        description: '变更已同步到工作区配置。',
+      })
+    }, 1100)
+  }
 
   const scopedToaster = createToaster({ maxVisible: 4 })
 
@@ -167,6 +188,81 @@
       </div>
     </div>
   </DemoStage>
+
+  <DemoStage
+    title="加载与进度 (Spinner / Progress)"
+    hints={[
+      { keys: 'tone="current"', label: '继承按钮文本色' },
+      { keys: 'indeterminate', label: '未知耗时流式进度' },
+    ]}
+  >
+    {#snippet meta()}
+      <Badge icon="hourglass" variant="outline">{buildProgress}%</Badge>
+    {/snippet}
+
+    <div class="loading-grid">
+      <div class="loading-card">
+        <strong>环形加载器 (Spinner)</strong>
+        <div class="spinner-row">
+          <Spinner size="sm" label="小号加载中" />
+          <Spinner size="md" label="默认加载中" />
+          <Spinner size="lg" label="大号加载中" />
+          <Spinner size="md" tone="muted" label="次要加载中" />
+        </div>
+
+        <div class="spinner-actions">
+          <PrimaryButton disabled={saving} onclick={simulateSave}>
+            {#if saving}
+              <Spinner size="sm" tone="current" />
+              保存中…
+            {:else}
+              模拟异步保存
+            {/if}
+          </PrimaryButton>
+
+          <TonalButton disabled>
+            <Spinner size="sm" tone="current" />
+            正在同步
+          </TonalButton>
+        </div>
+      </div>
+
+      <div class="loading-card">
+        <div class="progress-head-row">
+          <strong>线性进度条 (Progress)</strong>
+          <div class="progress-steppers">
+            <GhostButton onclick={() => adjustProgress(-15)}>-15%</GhostButton>
+            <GhostButton onclick={() => adjustProgress(15)}>+15%</GhostButton>
+          </div>
+        </div>
+
+        <div class="progress-stack">
+          <Progress
+            label="构建产物打包"
+            value={buildProgress}
+            showValue
+            tone="primary"
+          />
+          <Progress
+            label="上传索引分片"
+            value={42}
+            valueText="42 / 100 MB"
+            showValue
+            tone="secondary"
+            size="sm"
+          />
+          <Progress
+            label="重试队列错误率"
+            value={18}
+            showValue
+            tone="error"
+            size="sm"
+          />
+          <Progress label="等待工作节点响应…" indeterminate tone="tertiary" />
+        </div>
+      </div>
+    </div>
+  </DemoStage>
 </div>
 
 {#if toastPlacement !== 'bottom-end'}
@@ -216,5 +312,56 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem;
+  }
+
+  .loading-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 1rem;
+  }
+
+  .loading-card {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding: 0.85rem;
+    border: 0.1rem solid var(--color-lds-card-outline);
+    border-radius: var(--lds-shape-rest);
+    background: var(--color-lds-card-subtle);
+  }
+
+  .loading-card strong {
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .spinner-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 0.25rem;
+  }
+
+  .spinner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .progress-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .progress-steppers {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .progress-stack {
+    display: grid;
+    gap: 0.75rem;
   }
 </style>
