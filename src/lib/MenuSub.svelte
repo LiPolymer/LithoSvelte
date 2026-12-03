@@ -106,6 +106,7 @@
   let suppressedHoverOpen = false
   let openTimer: ReturnType<typeof setTimeout> | undefined
   let closeTimer: ReturnType<typeof setTimeout> | undefined
+  let closeFallbackTimer: ReturnType<typeof setTimeout> | undefined
   let typeaheadTimer: ReturnType<typeof setTimeout> | undefined
   let typeaheadQuery = ''
   const nestedSubmenus = new Map<string, () => void>()
@@ -129,6 +130,13 @@
     if (closeTimer !== undefined) {
       clearTimeout(closeTimer)
       closeTimer = undefined
+    }
+  }
+
+  function clearCloseFallbackTimer() {
+    if (closeFallbackTimer !== undefined) {
+      clearTimeout(closeFallbackTimer)
+      closeFallbackTimer = undefined
     }
   }
 
@@ -156,8 +164,11 @@
     close(details, restoreFocus = true) {
       clearOpenTimer()
       clearCloseTimer()
+      clearCloseFallbackTimer()
+      closeNestedSubmenus()
       openedBy = null
       suppressedHoverOpen = false
+      wasOpen = false
       open = false
       closing = false
       revealed = false
@@ -211,8 +222,10 @@
   ) {
     if (disabled) return
 
+    const alreadyMounted = present
     clearOpenTimer()
     clearCloseTimer()
+    clearCloseFallbackTimer()
     parentMenu.closeSubmenus(componentId)
     closing = false
     openedBy = source
@@ -223,7 +236,9 @@
       return
     }
 
-    positioned = false
+    if (!alreadyMounted) {
+      positioned = false
+    }
     revealed = false
     pendingInitialFocus = 'first'
     needsInitialFocus = focusItems
@@ -237,6 +252,7 @@
   ) {
     clearOpenTimer()
     clearCloseTimer()
+    clearCloseFallbackTimer()
     closeNestedSubmenus()
     openedBy = null
 
@@ -247,6 +263,10 @@
     needsInitialFocus = false
     open = false
     closing = true
+    closeFallbackTimer = setTimeout(() => {
+      closeFallbackTimer = undefined
+      completeClose()
+    }, 240)
 
     if (shouldNotify) onopenchange?.(false, details)
 
@@ -256,6 +276,7 @@
   }
 
   function completeClose() {
+    clearCloseFallbackTimer()
     if (open || !closing) return
     closing = false
   }
@@ -521,9 +542,11 @@
     if (!parentMenu.isOpen && (open || closing)) {
       clearOpenTimer()
       clearCloseTimer()
+      clearCloseFallbackTimer()
       closeNestedSubmenus()
       openedBy = null
       suppressedHoverOpen = false
+      wasOpen = false
       open = false
       closing = false
       revealed = false
@@ -537,7 +560,6 @@
       wasOpen = true
 
       if (justOpened) {
-        positioned = false
         revealed = false
       }
     } else {
@@ -608,6 +630,7 @@
   onDestroy(() => {
     clearOpenTimer()
     clearCloseTimer()
+    clearCloseFallbackTimer()
     if (typeaheadTimer !== undefined) clearTimeout(typeaheadTimer)
   })
 </script>
@@ -649,7 +672,7 @@
     bind:element={menuElement}
     bind:positioned
     anchor={triggerElement}
-    {open}
+    open={present}
     placement={isRtl() ? 'left' : 'right'}
     align="start"
     {gap}

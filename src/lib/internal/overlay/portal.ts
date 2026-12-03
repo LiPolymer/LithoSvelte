@@ -31,6 +31,7 @@ export const portal: Action<HTMLElement, PortalTarget> = (node, target) => {
     update: move,
     destroy() {
       placeholder.remove()
+      node.remove()
     },
   }
 }
