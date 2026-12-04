@@ -200,11 +200,19 @@
           <li>原生 <code>.markdown-alert</code> 容器会自动继承 Litho 的离边色条样式。</li>
         </ol>
 
-        <details>
-          <summary>查看兼容的 .markdown-alert 渲染效果</summary>
+        <details open>
+          <summary>查看 .markdown-alert 自动升级为带图标 Alert (quote)</summary>
           <div class="markdown-alert markdown-alert-note">
             <p class="markdown-alert-title">NOTE</p>
-            <p>如果外部 Markdown 管线输出标准 GitHub <code>.markdown-alert</code> HTML，无需额外改写即可融入 Litho 主题。</p>
+            <p>外部 Markdown 管线输出的标准 GitHub <code>.markdown-alert</code> HTML，在 <code>&lt;Prose&gt;</code> 内会自动升级为真正的带图标 <code>Alert (quote)</code> 组件。</p>
+          </div>
+          <div class="markdown-alert markdown-alert-tip">
+            <p class="markdown-alert-title">TIP</p>
+            <p>支持 <code>note</code>、<code>tip</code>、<code>important</code>、<code>warning</code>、<code>caution</code> 五种 GFM Alert 语义自动映射。</p>
+          </div>
+          <div class="markdown-alert markdown-alert-warning">
+            <p class="markdown-alert-title">WARNING</p>
+            <p>色条、图标、字号与紧凑密度完全复用 <code>Alert</code> 与 <code>Icon</code>，不维护两套重复样式。</p>
           </div>
           <div class="markdown-alert markdown-alert-caution">
             <p class="markdown-alert-title">CAUTION</p>
