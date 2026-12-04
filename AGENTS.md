@@ -70,6 +70,11 @@
   derives its semantic tones from Badge and adds a dedicated removal action.
 - Card is the non-interactive grouping surface for content hierarchy. Lab
   example tiles use Card instead of maintaining parallel surface recipes.
+- Data visualization: LineChart, BarChart (grouped, stacked, horizontal),
+  DonutChart, and Sparkline. They render responsive dependency-free SVG with
+  tabular numbers, keyboard inspection (`role="slider"`), legend toggling, and a
+  six-color HCT-derived chart palette (`--color-lds-chart-1`..`6`) computed in
+  `materialTheme.ts` from the active theme seed.
 - Navigation primitives: NavigationTree/NavigationTreeItem for hierarchical
   destinations, NavigationRail/NavigationRailItem for icon-only high-frequency
   top-level destinations, and Tabs/Tab/TabPanel for peer views.

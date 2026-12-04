@@ -26,6 +26,7 @@
   import BadgeTagSection from './gallery/sections/BadgeTagSection.svelte'
   import ButtonsSection from './gallery/sections/ButtonsSection.svelte'
   import CardSection from './gallery/sections/CardSection.svelte'
+  import ChartsSection from './gallery/sections/ChartsSection.svelte'
   import ChoiceFieldsSection from './gallery/sections/ChoiceFieldsSection.svelte'
   import DataTableSection from './gallery/sections/DataTableSection.svelte'
   import DialogSection from './gallery/sections/DialogSection.svelte'
@@ -399,6 +400,8 @@
     <BadgeTagSection />
   {:else if id === 'card'}
     <CardSection />
+  {:else if id === 'charts'}
+    <ChartsSection />
   {:else if id === 'navigation'}
     <NavigationSection />
   {:else if id === 'menu'}

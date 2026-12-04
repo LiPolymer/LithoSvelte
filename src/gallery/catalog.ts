@@ -11,6 +11,7 @@ export type GallerySectionId =
   | 'data-table'
   | 'badge-tag'
   | 'card'
+  | 'charts'
   | 'navigation'
   | 'menu'
   | 'popover'
@@ -185,8 +186,19 @@ export const gallerySections: readonly GallerySectionMeta[] = [
     components: ['Card'],
   },
   {
-    id: 'navigation',
+    id: 'charts',
     index: '12',
+    group: 'collections',
+    groupLabel: '集合',
+    title: '图表',
+    navLabel: '图表',
+    icon: 'chart',
+    summary: 'HCT 动态多序列色板、折线、柱状、环形与迷你趋势图。',
+    components: ['LineChart', 'BarChart', 'DonutChart', 'Sparkline'],
+  },
+  {
+    id: 'navigation',
+    index: '13',
     group: 'navigation',
     groupLabel: '导航',
     title: '树、导航栏与标签页',
@@ -205,7 +217,7 @@ export const gallerySections: readonly GallerySectionMeta[] = [
   },
   {
     id: 'menu',
-    index: '13',
+    index: '14',
     group: 'overlays',
     groupLabel: '浮层与布局',
     title: '菜单',
@@ -225,7 +237,7 @@ export const gallerySections: readonly GallerySectionMeta[] = [
   },
   {
     id: 'popover',
-    index: '14',
+    index: '15',
     group: 'overlays',
     groupLabel: '浮层与布局',
     title: '弹层',
@@ -236,7 +248,7 @@ export const gallerySections: readonly GallerySectionMeta[] = [
   },
   {
     id: 'dialog',
-    index: '15',
+    index: '16',
     group: 'overlays',
     groupLabel: '浮层与布局',
     title: '对话框',
@@ -247,7 +259,7 @@ export const gallerySections: readonly GallerySectionMeta[] = [
   },
   {
     id: 'feedback',
-    index: '16',
+    index: '17',
     group: 'overlays',
     groupLabel: '浮层与布局',
     title: '反馈、提示与进度',
@@ -258,7 +270,7 @@ export const gallerySections: readonly GallerySectionMeta[] = [
   },
   {
     id: 'split-pane',
-    index: '17',
+    index: '18',
     group: 'overlays',
     groupLabel: '浮层与布局',
     title: '分割面板',
@@ -286,7 +298,7 @@ export const galleryGroups: readonly GalleryGroupMeta[] = [
     id: 'collections',
     label: '集合与展示',
     icon: 'list-bulleted',
-    items: ['list', 'data-table', 'badge-tag', 'card'],
+    items: ['list', 'data-table', 'badge-tag', 'card', 'charts'],
   },
   {
     id: 'navigation',
