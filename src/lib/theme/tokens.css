@@ -655,9 +655,9 @@
     --color-lds-alert-content: var(--md-sys-color-on-surface);
     --color-lds-alert-muted: var(--md-sys-color-on-surface-variant);
 
-    --color-lds-toast-surface: color-mix(in srgb, var(--md-sys-color-secondary) 9%, var(--md-sys-color-surface));
+    --color-lds-toast-surface: var(--color-lds-menu-surface);
     --color-lds-toast-border: var(--color-lds-menu-border);
-    --color-lds-toast-shadow: var(--color-lds-dialog-shadow);
+    --color-lds-toast-shadow: var(--color-lds-menu-shadow);
     --color-lds-toast-content: var(--md-sys-color-on-surface);
     --color-lds-toast-muted: var(--md-sys-color-on-surface-variant);
 
