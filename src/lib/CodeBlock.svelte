@@ -1,6 +1,11 @@
 <script lang="ts">
   import { onDestroy, type Snippet } from 'svelte'
   import type { HTMLAttributes } from 'svelte/elements'
+  import {
+    highlightCode,
+    type CodeHighlighter,
+    type CodeToken,
+  } from './codeHighlight'
   import Icon from './Icon.svelte'
 
   export type CodeBlockProps = Omit<
@@ -11,6 +16,8 @@
     children?: Snippet
     language?: string
     filename?: string
+    highlight?: boolean
+    highlighter?: CodeHighlighter
     showLineNumbers?: boolean
     copyable?: boolean
     copyLabel?: string
@@ -24,6 +31,8 @@
     children,
     language,
     filename,
+    highlight = true,
+    highlighter,
     showLineNumbers = false,
     copyable = true,
     copyLabel = 'Copy code',
@@ -37,9 +46,18 @@
   let copyTimer: ReturnType<typeof setTimeout> | undefined
 
   let hasHeader = $derived(Boolean(filename || language))
-  let normalizedLines = $derived.by(() => {
+  let highlightedLines = $derived.by<CodeToken[][]>(() => {
+    if (children) return []
+    if (highlight) {
+      if (highlighter) {
+        return highlighter(code, language)
+      }
+      return highlightCode(code, language, filename)
+    }
     const trimmedTrailingNewline = code.replace(/\r?\n$/, '')
-    return trimmedTrailingNewline.split(/\r?\n/)
+    return trimmedTrailingNewline
+      .split(/\r?\n/)
+      .map((line) => (line ? [{ type: 'plain', value: line }] : []))
   })
 
   async function copyText(text: string): Promise<boolean> {
@@ -162,16 +180,25 @@
       <pre class="lds-code-block__pre"><code>{@render children()}</code></pre>
     {:else if showLineNumbers}
       <pre class="lds-code-block__pre lds-code-block__pre--numbered"><code
-        >{#each normalizedLines as line, index (index)}<span
+        >{#each highlightedLines as lineTokens, index (index)}<span
             class="lds-code-block__line"
             ><span class="lds-code-block__line-no" aria-hidden="true"
               >{index + 1}</span
-            ><span class="lds-code-block__line-text">{line || '\u200b'}</span
+            ><span class="lds-code-block__line-text"
+              >{#if lineTokens.length === 0}{'\u200b'}{:else}{#each lineTokens as token, tokenIndex (tokenIndex)}{#if token.type === 'plain'}{token.value}{:else}<span
+                      class={`lds-code-token lds-code-token--${token.type}`}
+                      >{token.value}</span
+                    >{/if}{/each}{/if}</span
             ></span
           >{/each}</code
       ></pre>
     {:else}
-      <pre class="lds-code-block__pre"><code>{code}</code></pre>
+      <pre class="lds-code-block__pre"><code
+        >{#each highlightedLines as lineTokens, index (index)}{#if index > 0}{'\n'}{/if}{#each lineTokens as token, tokenIndex (tokenIndex)}{#if token.type === 'plain'}{token.value}{:else}<span
+                class={`lds-code-token lds-code-token--${token.type}`}
+                >{token.value}</span
+              >{/if}{/each}{/each}</code
+      ></pre>
     {/if}
   </div>
 

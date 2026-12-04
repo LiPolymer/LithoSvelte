@@ -686,6 +686,18 @@
     --color-lds-prose-code-block-surface: color-mix(in srgb, var(--md-sys-color-secondary) 5%, var(--md-sys-color-surface));
     --color-lds-prose-code-block-border: var(--color-lds-card-outline);
     --color-lds-code-block-header: color-mix(in srgb, var(--md-sys-color-secondary) 7%, var(--md-sys-color-surface));
+    --color-lds-syntax-comment: color-mix(in srgb, var(--color-lds-prose-muted) 76%, transparent);
+    --color-lds-syntax-keyword: var(--color-lds-chart-1);
+    --color-lds-syntax-string: var(--color-lds-chart-2);
+    --color-lds-syntax-number: var(--color-lds-chart-3);
+    --color-lds-syntax-function: var(--color-lds-chart-4);
+    --color-lds-syntax-type: var(--color-lds-chart-5);
+    --color-lds-syntax-tag: var(--color-lds-chart-1);
+    --color-lds-syntax-attr: var(--color-lds-chart-5);
+    --color-lds-syntax-operator: var(--color-lds-prose-muted);
+    --color-lds-syntax-punctuation: color-mix(in srgb, var(--color-lds-prose-muted) 84%, transparent);
+    --color-lds-syntax-inserted: var(--color-lds-chart-2);
+    --color-lds-syntax-deleted: var(--md-sys-color-error);
     --color-lds-prose-quote-surface: color-mix(in srgb, var(--md-sys-color-secondary) 5%, transparent);
     --color-lds-prose-quote-bar: color-mix(in srgb, var(--md-sys-color-primary) 62%, var(--md-sys-color-outline));
     --color-lds-prose-mark: color-mix(in srgb, var(--md-sys-color-tertiary) 18%, transparent);

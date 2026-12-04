@@ -2419,6 +2419,56 @@
     gap: 1rem;
 }
 
+.lds-code-token--comment {
+    color: var(--color-lds-syntax-comment);
+    font-style: italic;
+}
+
+.lds-code-token--keyword {
+    color: var(--color-lds-syntax-keyword);
+    font-weight: 500;
+}
+
+.lds-code-token--string {
+    color: var(--color-lds-syntax-string);
+}
+
+.lds-code-token--number {
+    color: var(--color-lds-syntax-number);
+}
+
+.lds-code-token--function {
+    color: var(--color-lds-syntax-function);
+}
+
+.lds-code-token--type {
+    color: var(--color-lds-syntax-type);
+}
+
+.lds-code-token--tag {
+    color: var(--color-lds-syntax-tag);
+}
+
+.lds-code-token--attr {
+    color: var(--color-lds-syntax-attr);
+}
+
+.lds-code-token--operator {
+    color: var(--color-lds-syntax-operator);
+}
+
+.lds-code-token--punctuation {
+    color: var(--color-lds-syntax-punctuation);
+}
+
+.lds-code-token--inserted {
+    color: var(--color-lds-syntax-inserted);
+}
+
+.lds-code-token--deleted {
+    color: var(--color-lds-syntax-deleted);
+}
+
 .lds-code-block__line-no {
     flex: none;
     min-width: 1.8em;

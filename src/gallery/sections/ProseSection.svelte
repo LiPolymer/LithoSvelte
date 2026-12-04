@@ -12,6 +12,7 @@
   import DemoStage from '../DemoStage.svelte'
 
   let showLineNumbers = $state(true)
+  let syntaxHighlight = $state(true)
   let copyCount = $state(0)
   let advancedOpen = $state(true)
 
@@ -106,6 +107,7 @@
   <DemoStage title="代码块组件 (CodeBlock)">
     {#snippet meta()}
       <div class="stage-meta">
+        <Switch bind:checked={syntaxHighlight}>语法高亮</Switch>
         <Switch bind:checked={showLineNumbers}>显示行号</Switch>
         <Badge icon="doc-code" variant="outline">已复制 {copyCount} 次</Badge>
       </div>
@@ -116,6 +118,7 @@
         filename="src/routes/docs/+page.svelte"
         language="svelte"
         code={usageSnippet}
+        highlight={syntaxHighlight}
         {showLineNumbers}
         copyLabel="复制"
         copiedLabel="已复制"
@@ -126,6 +129,7 @@
         <CodeBlock
           language="bash"
           code={installSnippet}
+          highlight={syntaxHighlight}
           copyLabel="复制"
           copiedLabel="已复制"
           oncopy={() => handleCodeCopy('安装命令')}

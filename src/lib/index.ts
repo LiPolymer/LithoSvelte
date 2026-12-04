@@ -6,6 +6,7 @@ export { default as ButtonGroup } from './ButtonGroup.svelte'
 export { default as Card } from './Card.svelte'
 export { default as Checkbox } from './Checkbox.svelte'
 export { default as CodeBlock } from './CodeBlock.svelte'
+export { highlightCode, isSupportedCodeLanguage } from './codeHighlight'
 export { default as Combobox } from './Combobox.svelte'
 export { default as DataTable } from './DataTable.svelte'
 export { default as DataTableRow } from './DataTableRow.svelte'
@@ -70,6 +71,11 @@ export type {
 } from './Card.svelte'
 export type { CheckboxProps } from './Checkbox.svelte'
 export type { CodeBlockProps } from './CodeBlock.svelte'
+export type {
+  CodeHighlighter,
+  CodeToken,
+  CodeTokenType,
+} from './codeHighlight'
 export type { ComboboxProps } from './Combobox.svelte'
 export type { DataTableProps } from './DataTable.svelte'
 export type { DataTableRowProps } from './DataTableRow.svelte'
