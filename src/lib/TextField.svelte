@@ -25,6 +25,9 @@
     trailing?: Snippet
     clearable?: boolean
     clearLabel?: string
+    steppers?: boolean
+    stepUpLabel?: string
+    stepDownLabel?: string
     commitOnEnter?: boolean
     oncommit?: (value: any) => void
     onclear?: () => void
@@ -44,6 +47,9 @@
     trailing,
     clearable = false,
     clearLabel = 'Clear',
+    steppers = true,
+    stepUpLabel = 'Increase',
+    stepDownLabel = 'Decrease',
     commitOnEnter = false,
     oncommit,
     onclear,
@@ -64,6 +70,9 @@
     value !== undefined && value !== null && String(value).length > 0,
   )
   let showClear = $derived(clearable && !disabled && !readonly && hasValue)
+  let showSteppers = $derived(
+    type === 'number' && steppers && !disabled && !readonly,
+  )
 
   let rootClass = $derived(
     [
@@ -73,7 +82,7 @@
       readonly && 'lds-text-field--readonly',
       committing && 'lds-text-field--committing',
       leading && 'lds-text-field--has-leading',
-      (trailing || clearable) && 'lds-text-field--has-trailing',
+      (trailing || clearable || showSteppers) && 'lds-text-field--has-trailing',
       className,
     ]
       .filter(Boolean)
@@ -113,6 +122,35 @@
     value = ''
     onclear?.()
     inputElement?.focus()
+  }
+
+  function handleStep(direction: 'up' | 'down') {
+    if (!inputElement || disabled || readonly) return
+
+    try {
+      if (direction === 'up') {
+        inputElement.stepUp()
+      } else {
+        inputElement.stepDown()
+      }
+    } catch {
+      const stepAttr = Number(inputElement.step)
+      const delta = Number.isFinite(stepAttr) && stepAttr > 0 ? stepAttr : 1
+      const current = Number(inputElement.value)
+      const next =
+        (Number.isFinite(current) ? current : 0) +
+        (direction === 'up' ? delta : -delta)
+      inputElement.value = String(next)
+    }
+
+    value =
+      typeof value === 'number'
+        ? inputElement.value === ''
+          ? undefined
+          : inputElement.valueAsNumber
+        : inputElement.value
+    inputElement.dispatchEvent(new Event('input', { bubbles: true }))
+    inputElement.focus()
   }
 
   onDestroy(() => {
@@ -166,6 +204,31 @@
       >
         <Icon name="close" size="var(--lds-field-icon-size)" />
       </button>
+    {/if}
+
+    {#if showSteppers}
+      <span class="lds-text-field__stepper">
+        <button
+          type="button"
+          class="lds-text-field__step-button"
+          tabindex="-1"
+          aria-label={stepUpLabel}
+          onmousedown={(event) => event.preventDefault()}
+          onclick={() => handleStep('up')}
+        >
+          <Icon name="chevron-up" size="0.68rem" />
+        </button>
+        <button
+          type="button"
+          class="lds-text-field__step-button"
+          tabindex="-1"
+          aria-label={stepDownLabel}
+          onmousedown={(event) => event.preventDefault()}
+          onclick={() => handleStep('down')}
+        >
+          <Icon name="chevron-down" size="0.68rem" />
+        </button>
+      </span>
     {/if}
 
     {#if trailing}

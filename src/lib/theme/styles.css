@@ -4916,6 +4916,78 @@
     line-height: 1.25;
 }
 
+.lds-text-field__input[type='number'] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+    font-variant-numeric: tabular-nums;
+}
+
+.lds-text-field__input[type='number']::-webkit-outer-spin-button,
+.lds-text-field__input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.lds-text-field__stepper {
+    display: inline-flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.05rem;
+}
+
+.lds-text-field__step-button {
+    display: inline-flex;
+    width: 1.2rem;
+    height: 0.82rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--lds-shape-pressed);
+    outline: 0;
+    color: var(--md-sys-color-on-surface-variant);
+    background: transparent;
+    cursor: pointer;
+    transition:
+            border-radius var(--lds-motion-duration-fast)
+                var(--lds-motion-easing-shape),
+            background-color var(--lds-motion-duration-fast)
+                var(--lds-motion-easing-state),
+            color var(--lds-motion-duration-fast)
+                var(--lds-motion-easing-state),
+            transform var(--lds-motion-duration-fast)
+                var(--lds-motion-easing-spring);
+}
+
+.lds-text-field__step-button:hover {
+    border-radius: var(--lds-shape-hover-compact);
+    color: var(--md-sys-color-on-surface);
+    background: var(--color-lds-state-hover);
+}
+
+.lds-text-field__step-button:active {
+    border-radius: var(--lds-shape-pressed);
+    transform: scale(0.9);
+}
+
+[data-lds-density='compact'] .lds-text-field__step-button {
+    width: 1.05rem;
+    height: 0.72rem;
+}
+
+[data-lds-device='phone'] .lds-text-field__stepper {
+    flex-direction: row;
+    gap: 0.15rem;
+}
+
+[data-lds-device='phone'] .lds-text-field__step-button {
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--lds-shape-rest);
+}
+
 .lds-text-field__affix {
     display: inline-flex;
     flex: none;
