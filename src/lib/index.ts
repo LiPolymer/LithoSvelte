@@ -10,6 +10,7 @@ export { default as DataTableRow } from './DataTableRow.svelte'
 export { default as DataTableSelectAll } from './DataTableSelectAll.svelte'
 export { default as Dialog } from './Dialog.svelte'
 export { default as DialogClose } from './DialogClose.svelte'
+export { default as DonutChart } from './DonutChart.svelte'
 export { default as GhostButton } from './GhostButton.svelte'
 export { default as Icon } from './Icon.svelte'
 export { default as IconButton } from './IconButton.svelte'
@@ -34,6 +35,7 @@ export { default as Progress } from './Progress.svelte'
 export { default as Radio } from './Radio.svelte'
 export { default as RadioGroup } from './RadioGroup.svelte'
 export { default as Select } from './Select.svelte'
+export { default as Sparkline } from './Sparkline.svelte'
 export { default as Spinner } from './Spinner.svelte'
 export { default as SplitPane } from './SplitPane.svelte'
 export { default as Switch } from './Switch.svelte'
@@ -74,6 +76,7 @@ export type {
   DialogSize,
 } from './Dialog.svelte'
 export type { DialogCloseProps } from './DialogClose.svelte'
+export type { DonutChartProps } from './DonutChart.svelte'
 export type { GhostButtonProps } from './GhostButton.svelte'
 export type { IconProps, IconSize } from './Icon.svelte'
 export type {
@@ -112,6 +115,7 @@ export type {
   RadioGroupProps,
 } from './RadioGroup.svelte'
 export type { SelectProps } from './Select.svelte'
+export type { SparklineProps } from './Sparkline.svelte'
 export type {
   SpinnerProps,
   SpinnerSize,
@@ -143,6 +147,13 @@ export type {
   ButtonGroupMode,
   ButtonGroupValue,
 } from './buttonGroupContext'
+export type {
+  ChartCurve,
+  ChartOrientation,
+  ChartSeries,
+  ChartTone,
+  DonutSlice,
+} from './chartUtils'
 export type {
   DataTableSelectionMode,
   DataTableValue,
