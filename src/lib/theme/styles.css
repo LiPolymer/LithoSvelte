@@ -2127,19 +2127,19 @@
     vertical-align: -0.1em;
 }
 
-.lds-prose__checkbox-host {
+.lds-prose .lds-prose__checkbox-host {
     display: inline-flex;
     align-items: center;
     margin-inline-end: 0.45em;
-    vertical-align: -0.18em;
+    vertical-align: -0.22em;
 }
 
-.lds-prose__task-checkbox {
+.lds-prose .lds-prose__task-checkbox {
     min-height: 0;
     line-height: 1;
 }
 
-[data-lds-device='phone'] .lds-prose__task-checkbox:not(:has(.lds-checkbox__input:disabled)) {
+[data-lds-device='phone'] .lds-prose .lds-prose__task-checkbox:not(:has(.lds-checkbox__input:disabled)) {
     min-height: var(--lds-control-min-height);
 }
 
