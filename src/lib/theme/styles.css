@@ -1392,7 +1392,7 @@
 
 .lds-progress__value {
     color: var(--md-sys-color-on-surface-variant);
-    font-family: var(--mono);
+    font-family: var(--lds-font-mono);
     font-variant-numeric: tabular-nums;
 }
 
@@ -1511,7 +1511,7 @@
 
 .lds-donut-chart__value {
     color: var(--md-sys-color-on-surface);
-    font-family: var(--mono);
+    font-family: var(--lds-font-mono);
     font-size: 1rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
@@ -1591,7 +1591,7 @@
 .lds-donut-chart__legend-value,
 .lds-donut-chart__legend-percent {
     flex: none;
-    font-family: var(--mono);
+    font-family: var(--lds-font-mono);
     font-variant-numeric: tabular-nums;
 }
 
@@ -1633,7 +1633,7 @@
 
 .lds-chart__axis-label {
     fill: var(--color-lds-chart-axis);
-    font-family: var(--mono);
+    font-family: var(--lds-font-mono);
     font-size: var(--lds-chart-font-size);
     font-variant-numeric: tabular-nums;
     user-select: none;
@@ -1696,7 +1696,7 @@
 .lds-chart__tooltip-title {
     margin-block-end: 0.28rem;
     color: var(--color-lds-chart-axis);
-    font-family: var(--mono);
+    font-family: var(--lds-font-mono);
     font-size: var(--lds-chart-font-size);
     font-weight: 500;
     line-height: 1.2;
@@ -1730,7 +1730,7 @@
 }
 
 .lds-chart__tooltip-value {
-    font-family: var(--mono);
+    font-family: var(--lds-font-mono);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
 }

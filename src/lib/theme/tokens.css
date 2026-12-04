@@ -14,6 +14,16 @@
 
 /* Semantic shape and motion tokens. */
 :root {
+    --lds-font-mono: var(
+        --mono,
+        "Cascadia Mono",
+        "Consolas",
+        "SFMono-Regular",
+        "MiSans",
+        ui-monospace,
+        monospace
+    );
+
     --lds-shape-pressed: var(--radius-lds-xs);
     --lds-shape-rest: var(--radius-lds-sm);
     --lds-shape-hover-compact: var(--radius-lds-md);
