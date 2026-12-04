@@ -34,6 +34,7 @@ export { default as Popover } from './Popover.svelte'
 export { default as PopoverClose } from './PopoverClose.svelte'
 export { default as PrimaryButton } from './PrimaryButton.svelte'
 export { default as Progress } from './Progress.svelte'
+export { default as Prose } from './Prose.svelte'
 export { default as Radio } from './Radio.svelte'
 export { default as RadioGroup } from './RadioGroup.svelte'
 export { default as Select } from './Select.svelte'
@@ -113,6 +114,7 @@ export type {
   ProgressSize,
   ProgressTone,
 } from './Progress.svelte'
+export type { ProseElement, ProseProps } from './Prose.svelte'
 export type { RadioProps } from './Radio.svelte'
 export type {
   RadioGroupOrientation,
