@@ -54,7 +54,9 @@
   }: AlertProps = $props()
 
   let resolvedIcon = $derived(
-    icon === false ? null : (icon ?? DEFAULT_ICONS[tone]),
+    icon === false || icon === ''
+      ? null
+      : (icon ?? (variant === 'quote' ? null : DEFAULT_ICONS[tone])),
   )
   let resolvedRole = $derived(
     role ?? (tone === 'error' ? 'alert' : 'status'),

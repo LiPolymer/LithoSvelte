@@ -117,8 +117,17 @@
         动态配色随主题种子自动推导，适合承载常规上下文引导。
       </Alert>
 
-      <Alert tone="tertiary" variant="quote" title="引用色条 (quote · tertiary)">
-        无四周外框，左侧一条独立语义色条提供清晰的视觉锚点，适合文档说明与注意事项。
+      <Alert tone="tertiary" variant="quote" title="引用色条 (quote · 默认无图标)">
+        左侧独立语义色条已承担视觉锚点，默认不显示图标，更贴近文档引用块与紧凑说明。
+      </Alert>
+
+      <Alert
+        tone="primary"
+        variant="soft"
+        icon={false}
+        title="无图标模式 (soft · icon=false)"
+      >
+        任意变体均可传入 <code>icon=&#123;false&#125;</code> 隐藏图标，或在 <code>quote</code> 上显式传入图标名启用。
       </Alert>
 
       <Alert tone="secondary" variant="outline" title="描边变体 (outline · secondary)">
