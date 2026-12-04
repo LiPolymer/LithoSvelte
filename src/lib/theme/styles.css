@@ -2198,6 +2198,166 @@
     font-size: 0.82em;
 }
 
+/*code block*/
+.lds-code-block {
+    position: relative;
+    min-width: 0;
+    margin-block: var(--lds-prose-block-gap);
+    overflow: hidden;
+    border: 0.1rem solid var(--color-lds-prose-code-block-border);
+    border-radius: var(--lds-shape-rest);
+    background: var(--color-lds-prose-code-block-surface);
+}
+
+.lds-code-block:not(.lds-prose .lds-code-block) {
+    margin-block: 0;
+}
+
+.lds-code-block__header {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: var(--lds-code-block-header-padding-block)
+        var(--lds-code-block-header-padding-inline);
+    border-block-end: 0.08rem solid var(--color-lds-group-divider);
+    background: var(--color-lds-code-block-header);
+}
+
+.lds-code-block__meta,
+.lds-code-block__actions {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.lds-code-block__file-icon {
+    flex: none;
+    color: var(--color-lds-prose-muted);
+}
+
+.lds-code-block__filename {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-lds-prose-content);
+    font-family: var(--lds-font-mono);
+    font-size: var(--lds-code-block-meta-font-size);
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lds-code-block__lang {
+    color: var(--color-lds-prose-muted);
+    font-family: var(--lds-font-mono);
+    font-size: var(--lds-code-block-meta-font-size);
+    letter-spacing: 0.02em;
+    text-transform: lowercase;
+}
+
+.lds-code-block__copy {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 1.55rem;
+    padding: 0.15rem 0.45rem;
+    border: 0;
+    border-radius: var(--lds-shape-rest);
+    outline: 0;
+    color: var(--color-lds-prose-muted);
+    background: transparent;
+    font-family: inherit;
+    font-size: var(--lds-code-block-meta-font-size);
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+            border-radius var(--lds-motion-duration-fast)
+                var(--lds-motion-easing-shape),
+            background-color var(--lds-motion-duration-fast)
+                var(--lds-motion-easing-state),
+            color var(--lds-motion-duration-fast)
+                var(--lds-motion-easing-state),
+            transform var(--lds-motion-duration-fast)
+                var(--lds-motion-easing-spring);
+}
+
+.lds-code-block__copy:hover {
+    border-radius: var(--lds-shape-hover-compact);
+    color: var(--color-lds-prose-content);
+    background: var(--color-lds-state-hover);
+}
+
+.lds-code-block__copy:active {
+    border-radius: var(--lds-shape-pressed);
+    transform: scale(0.95);
+}
+
+.lds-code-block__copy:focus-visible {
+    outline: 0.1rem solid var(--color-lds-selection-focus-ring);
+    outline-offset: 0.08rem;
+}
+
+.lds-code-block__copy[data-copied='true'] {
+    color: var(--md-sys-color-primary);
+}
+
+.lds-code-block__copy--floating {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: 0.4rem;
+    inset-inline-end: 0.4rem;
+    border: 0.08rem solid var(--color-lds-prose-code-block-border);
+    background: var(--color-lds-code-block-header);
+}
+
+.lds-code-block__body {
+    overflow-x: auto;
+}
+
+.lds-code-block__pre {
+    margin: 0;
+    padding: var(--lds-prose-code-block-padding-block)
+        var(--lds-prose-code-block-padding-inline);
+    color: var(--color-lds-prose-content);
+    font-family: var(--lds-font-mono);
+    font-size: var(--lds-code-block-font-size);
+    line-height: 1.55;
+    tab-size: 2;
+}
+
+.lds-code-block:not(.lds-code-block--has-header) .lds-code-block__pre {
+    padding-inline-end: 4.75rem;
+}
+
+.lds-code-block__pre > code {
+    display: block;
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.lds-code-block__line {
+    display: flex;
+    gap: 1rem;
+}
+
+.lds-code-block__line-no {
+    flex: none;
+    min-width: 1.8em;
+    color: color-mix(in srgb, var(--color-lds-prose-muted) 65%, transparent);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+}
+
+.lds-code-block__line-text {
+    flex: 1;
+    white-space: pre;
+}
+
 /*badge*/
 .lds-badge {
     display: inline-flex;
@@ -4952,6 +5112,11 @@
     height: 2.25rem;
 }
 
+:where(:root[data-lds-device='phone']) .lds-code-block__copy {
+    min-height: 2.25rem;
+    padding-inline: 0.65rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .lds-btn,
     .lds-checkbox__box,
@@ -4999,6 +5164,7 @@
     .lds-prose :where(a:not(.lds-btn)),
     .lds-prose :where(summary),
     .lds-prose :where(summary)::before,
+    .lds-code-block__copy,
     .lds-menu__item,
     .lds-menu__indicator .lds-icon,
     .lds-menu__radio-mark,

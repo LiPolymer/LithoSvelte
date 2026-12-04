@@ -241,6 +241,12 @@
     --lds-prose-table-cell-padding-block: 0.45rem;
     --lds-prose-table-cell-padding-inline: 0.65rem;
 
+    --lds-code-block-header-padding-block: 0.35rem;
+    --lds-code-block-header-padding-inline: 0.75rem;
+    --lds-code-block-font-size: 0.8125rem;
+    --lds-code-block-meta-font-size: 0.72rem;
+    --lds-code-block-icon-size: 0.875rem;
+
     --lds-toolbar-gap: 0.2rem;
     --lds-toolbar-padding: 0.2rem;
     --lds-toolbar-separator-inset: 0.35rem;
@@ -419,6 +425,12 @@
     --lds-prose-quote-padding-inline: 0.7rem;
     --lds-prose-table-cell-padding-block: 0.35rem;
     --lds-prose-table-cell-padding-inline: 0.5rem;
+
+    --lds-code-block-header-padding-block: 0.25rem;
+    --lds-code-block-header-padding-inline: 0.6rem;
+    --lds-code-block-font-size: 0.76rem;
+    --lds-code-block-meta-font-size: 0.6875rem;
+    --lds-code-block-icon-size: 0.78rem;
 
     --lds-badge-min-height: 1.125rem;
     --lds-badge-padding-inline: 0.2rem;
@@ -655,6 +667,7 @@
     --color-lds-prose-code-border: color-mix(in srgb, var(--md-sys-color-outline-variant) 50%, transparent);
     --color-lds-prose-code-block-surface: color-mix(in srgb, var(--md-sys-color-secondary) 5%, var(--md-sys-color-surface));
     --color-lds-prose-code-block-border: var(--color-lds-card-outline);
+    --color-lds-code-block-header: color-mix(in srgb, var(--md-sys-color-secondary) 7%, var(--md-sys-color-surface));
     --color-lds-prose-quote-surface: color-mix(in srgb, var(--md-sys-color-secondary) 5%, transparent);
     --color-lds-prose-quote-bar: color-mix(in srgb, var(--md-sys-color-primary) 62%, var(--md-sys-color-outline));
     --color-lds-prose-mark: color-mix(in srgb, var(--md-sys-color-tertiary) 18%, transparent);
