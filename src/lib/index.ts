@@ -1,6 +1,7 @@
 export { default as Alert } from './Alert.svelte'
 export { default as AlertDialog } from './AlertDialog.svelte'
 export { default as Badge } from './Badge.svelte'
+export { default as BarChart } from './BarChart.svelte'
 export { default as ButtonGroup } from './ButtonGroup.svelte'
 export { default as Card } from './Card.svelte'
 export { default as Checkbox } from './Checkbox.svelte'
@@ -14,6 +15,7 @@ export { default as DonutChart } from './DonutChart.svelte'
 export { default as GhostButton } from './GhostButton.svelte'
 export { default as Icon } from './Icon.svelte'
 export { default as IconButton } from './IconButton.svelte'
+export { default as LineChart } from './LineChart.svelte'
 export { default as List } from './List.svelte'
 export { default as ListItem } from './ListItem.svelte'
 export { default as Menu } from './Menu.svelte'
@@ -55,6 +57,7 @@ export { default as ThemeSeedPicker } from './theme/ThemeSeedPicker.svelte'
 export type { AlertProps, AlertTone, AlertVariant } from './Alert.svelte'
 export type { AlertDialogProps } from './AlertDialog.svelte'
 export type { BadgeProps, BadgeTone, BadgeVariant } from './Badge.svelte'
+export type { BarChartProps } from './BarChart.svelte'
 export type { ButtonGroupProps } from './ButtonGroup.svelte'
 export type {
   CardDensity,
@@ -84,6 +87,7 @@ export type {
   IconButtonSize,
   IconButtonVariant,
 } from './IconButton.svelte'
+export type { LineChartProps } from './LineChart.svelte'
 export type { ListProps } from './List.svelte'
 export type { ListItemProps } from './ListItem.svelte'
 export type { MenuProps } from './Menu.svelte'
