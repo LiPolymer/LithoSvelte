@@ -15,41 +15,43 @@
     class?: string
   }
 
+  const DEFAULT_ALERT_TITLES = new Set([
+    'note',
+    'tip',
+    'important',
+    'warning',
+    'caution',
+  ])
+
   const MARKDOWN_ALERT_PRESETS: ReadonlyArray<{
     className: string
     tone: AlertTone
     icon: string
-    fallbackTitle: string
   }> = [
     {
       className: 'markdown-alert-caution',
       tone: 'error',
       icon: 'error',
-      fallbackTitle: 'Caution',
     },
     {
       className: 'markdown-alert-warning',
       tone: 'tertiary',
       icon: 'warning',
-      fallbackTitle: 'Warning',
     },
     {
       className: 'markdown-alert-important',
       tone: 'secondary',
       icon: 'comment-dots',
-      fallbackTitle: 'Important',
     },
     {
       className: 'markdown-alert-tip',
       tone: 'secondary',
       icon: 'bulb',
-      fallbackTitle: 'Tip',
     },
     {
       className: 'markdown-alert-note',
       tone: 'primary',
       icon: 'information-o',
-      fallbackTitle: 'Note',
     },
   ]
 
@@ -97,8 +99,11 @@
 
         const preset = resolveMarkdownAlertPreset(el)
         const titleNode = el.querySelector(':scope > .markdown-alert-title')
+        const rawTitle = titleNode?.textContent?.trim() ?? ''
         const titleText =
-          titleNode?.textContent?.trim() || preset.fallbackTitle
+          rawTitle && !DEFAULT_ALERT_TITLES.has(rawTitle.toLowerCase())
+            ? rawTitle
+            : undefined
 
         const bodyNodes = Array.from(el.childNodes).filter(
           (node) => node !== titleNode,
