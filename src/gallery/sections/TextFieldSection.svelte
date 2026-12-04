@@ -7,7 +7,7 @@
   let searchQuery = $state('lds-popover')
   let timeoutMs = $state('300')
   let releaseNotes = $state(
-    '本版本新增 Popover、Textarea、反馈提示与嵌套子菜单，并统一浮层裁切展开动效。',
+    '支持单行前后缀、可清空按钮、快捷键提交与实时字数统计。',
   )
   let lastCommitted = $state('尚未提交')
 </script>

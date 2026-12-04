@@ -60,7 +60,7 @@
           <Icon name="status_success" size={16} />
           <div>
             <strong>所有检查均已通过</strong>
-            <span>将发布 16 个组件与 24 个令牌。</span>
+            <span>构建与类型检查均已完成。</span>
           </div>
         </div>
 
@@ -208,14 +208,14 @@
           </div>
           <div class="dialog-validation-row">
             <div>
-              <strong>导航状态</strong>
-              <span>共 16 个已配置组件模块</span>
+              <strong>组件状态</strong>
+              <span>全部组件与主题令牌已就绪</span>
             </div>
           </div>
           <div class="dialog-validation-row">
             <div>
               <strong>发行检查</strong>
-              <span>包构建与站点产物互相独立</span>
+              <span>库包与展示站构建已通过校验</span>
             </div>
           </div>
         </div>

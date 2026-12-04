@@ -56,7 +56,7 @@ export const gallerySections: readonly GallerySectionMeta[] = [
     title: '概览与动态配色',
     navLabel: '概览与配色',
     icon: 'overview',
-    summary: '迷你工作台预览与 Material 动态调色板。',
+    summary: '工作台示例与动态配色预览。',
     components: ['ThemeSeedPicker', 'Material Tokens', 'Mini Workspace'],
   },
   {
@@ -194,7 +194,7 @@ export const gallerySections: readonly GallerySectionMeta[] = [
     title: '图表',
     navLabel: '图表',
     icon: 'chart',
-    summary: 'HCT 动态多序列色板、折线、柱状、环形与迷你趋势图。',
+    summary: '折线、柱状、环形图与迷你趋势图。',
     components: ['LineChart', 'BarChart', 'DonutChart', 'Sparkline'],
   },
   {
@@ -205,7 +205,7 @@ export const gallerySections: readonly GallerySectionMeta[] = [
     title: '文档排版、折叠面板与代码块',
     navLabel: '文档与折叠块',
     icon: 'book',
-    summary: 'GFM Markdown 排版层、统一 Expander 折叠面板与可复制代码块。',
+    summary: 'Markdown 文档排版、折叠面板与代码块。',
     components: ['Prose', 'Expander', 'CodeBlock'],
   },
   {
@@ -255,7 +255,7 @@ export const gallerySections: readonly GallerySectionMeta[] = [
     title: '弹层',
     navLabel: '弹层',
     icon: 'comment-dots',
-    summary: '锚点浮层、自定义内容面板与声明式关闭。',
+    summary: '锚点浮层与自定义内容面板。',
     components: ['Popover', 'PopoverClose'],
   },
   {
@@ -277,7 +277,7 @@ export const gallerySections: readonly GallerySectionMeta[] = [
     title: '反馈、提示与进度',
     navLabel: '反馈与进度',
     icon: 'notifications',
-    summary: '内联提示、非阻塞轻提示队列、环形加载器与进度条。',
+    summary: '内联提示、轻提示队列、加载器与进度条。',
     components: ['Alert', 'ToastRegion', 'toast', 'Spinner', 'Progress'],
   },
   {

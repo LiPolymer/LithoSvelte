@@ -30,7 +30,6 @@
   hints={[
     { keys: 'Esc', label: '关闭弹层并恢复焦点' },
     { keys: '点击外部', label: '收起弹层' },
-    { keys: 'PopoverClose', label: '声明式关闭动作' },
   ]}
 >
   {#snippet meta()}
@@ -42,7 +41,7 @@
       <div class="popover-card__copy">
         <strong>快速筛选面板</strong>
         <p>
-          支持嵌入表单、开关与操作按钮，通过 <code>initialFocus="first"</code> 自动聚焦首个输入控件。
+          支持嵌入表单、开关与操作按钮，打开时自动聚焦首个输入控件。
         </p>
       </div>
 
@@ -92,7 +91,7 @@
     <div class="popover-card">
       <div class="popover-card__copy">
         <strong>四向锚点与只读说明</strong>
-        <p>与 Menu 共享浮层栈和裁切展开语言，可安全嵌套在对话框或工具栏中。</p>
+        <p>支持四个方向锚点定位，可安全嵌套在对话框或工具栏中。</p>
       </div>
 
       <div class="popover-directions">

@@ -26,7 +26,7 @@
   <h1>Litho 设计系统</h1>
   <p>面向高信息密度生产力界面的 Svelte 5 组件与文档排版体系。</p>
   <Alert variant="quote" tone="primary" title="动态配色">
-    只需更改种子色，控件、图表与文档排版都会自动联动更新。
+    更改种子色后，控件、图表与文档排版会同步更新。
   </Alert>
 </Prose>`
 
@@ -48,10 +48,7 @@
 <div class="section-stages">
   <DemoStage
     title="折叠面板 (Expander)"
-    hints={[
-      { keys: 'subtle / outlined / ghost', label: '三种容器层级' },
-      { keys: '0fr → 1fr', label: '与导航树同源的固定顶边裁切动效' },
-    ]}
+    hints={[{ keys: 'Enter / Space', label: '展开或收起' }]}
   >
     {#snippet meta()}
       <Badge icon="chevron-down" variant="outline">
@@ -62,7 +59,7 @@
     <div class="expander-stack">
       <Expander
         title="高级构建选项 (subtle · 默认)"
-        description="受控 bind:open，支持图标与右侧附属徽标。"
+        description="支持受控 open 状态与前后插槽。"
         bind:open={advancedOpen}
       >
         {#snippet leading()}
@@ -72,18 +69,18 @@
           <Badge icon="check" tone="primary">已启用</Badge>
         {/snippet}
         <p class="expander-demo-text">
-          <code>Expander</code> 复用了 <code>NavigationTree</code> 的固定顶边垂直裁切展开动效，同时也可由
-          <code>&lt;Prose&gt;</code> 自动将文档内的原生 <code>&lt;details&gt;</code> 原地升级为同一套控件。
+          <code>Expander</code> 支持受控展开状态，<code>&lt;Prose&gt;</code> 中的原生
+          <code>&lt;details&gt;</code> 也会自动升级为该组件。
         </p>
       </Expander>
 
       <Expander
         variant="outlined"
         title="描边变体 (outlined)"
-        description="透明底色配细描边，适合嵌在已有填充色的卡片区域中。"
+        description="透明底色配细描边，适合嵌在已有填充的卡片中。"
       >
         <p class="expander-demo-text">
-          收起态下内容区自动设置 <code>inert</code> 与 <code>aria-hidden</code>，防止 Tab 焦点误入不可见控件。
+          收起时内容区会自动隐藏并移出 Tab 焦点顺序。
         </p>
       </Expander>
 
@@ -92,7 +89,7 @@
         title="无框变体 (ghost)"
       >
         <p class="expander-demo-text">
-          去除了外框和分割线，正文自动与标题文本左缘对齐，适合 FAQ 或次级折叠说明。
+          无外框与分割线，适合 FAQ 或次级说明。
         </p>
       </Expander>
 
@@ -106,13 +103,7 @@
     </div>
   </DemoStage>
 
-  <DemoStage
-    title="代码块组件 (CodeBlock)"
-    hints={[
-      { keys: '文件名 + 语言标', label: '完整头部与一键复制' },
-      { keys: '无头部模式', label: '复制按钮自动悬浮右上角' },
-    ]}
-  >
+  <DemoStage title="代码块组件 (CodeBlock)">
     {#snippet meta()}
       <div class="stage-meta">
         <Switch bind:checked={showLineNumbers}>显示行号</Switch>
@@ -150,15 +141,9 @@
     </div>
   </DemoStage>
 
-  <DemoStage
-    title="GitHub Markdown (GFM) 文档实景预览"
-    hints={[
-      { keys: '默认撑满容器', label: '版心宽度交由文档站布局控制' },
-      { keys: ':where() 隔离', label: '混排 Litho 活组件不串样式' },
-    ]}
-  >
+  <DemoStage title="GitHub Markdown (GFM) 文档预览">
     {#snippet meta()}
-      <Badge icon="book" tone="primary">README 模拟</Badge>
+      <Badge icon="book" tone="primary">README 示例</Badge>
     {/snippet}
 
     <div class="readme-paper">
@@ -166,22 +151,22 @@
         <h1>Litho Design System</h1>
 
         <p>
-          <strong>Litho</strong> 是一套面向桌面工作台与文档系统的 Svelte 5 组件语言，坚持
-          <mark>控件紧凑、布局舒展</mark> 的密度原则，并基于 Material HCT 动态色板驱动所有界面与图表。
-          访问 <a href="#overview">动态配色概览</a> 或按下 <kbd>Ctrl</kbd> + <kbd>K</kbd> 可快速切换主题种子。
+          <strong>Litho</strong> 是一套面向桌面工作台与文档的 Svelte 5 组件库，支持
+          <mark>紧凑与舒适双密度</mark> 切换与 Material 动态配色。访问
+          <a href="#overview">配色概览</a> 或按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 切换主题种子。
         </p>
 
         <blockquote>
           <p>
-            低饱和、低对比 chrome 把视觉焦点留给真正需要阅读的内容、数据与关键状态反馈，而不是装饰性的粗边框。
+            保持低对比度边框与克制的视觉层级，把注意力留给内容与状态反馈。
           </p>
         </blockquote>
 
         <h2>快速开始</h2>
 
         <p>
-          通过 <code>litho</code> 引入组件，再导入一次 <code>litho/styles.css</code> 即可启用全部语义令牌与
-          <code>.lds-prose</code> 排版层（<del>无需手写重置表</del>，开箱兼容亮暗主题）。
+          从 <code>litho</code> 引入组件并导入 <code>litho/styles.css</code>，即可启用主题令牌与
+          <code>.lds-prose</code> 排版样式（<del>无需额外重置表</del>，自动适配亮暗模式）。
         </p>
 
         <CodeBlock
@@ -197,22 +182,21 @@
 
         <ul>
           <li class="task-list-item">
-            <input type="checkbox" checked disabled /> 标题层级 <code>h1</code>–<code>h6</code>（无默认底线）与锚点滚动偏移
+            <input type="checkbox" checked disabled /> 标题层级 <code>h1</code>–<code>h6</code> 与锚点滚动偏移
           </li>
           <li class="task-list-item">
-            <input type="checkbox" checked disabled /> 引用块、行内 <code>code</code>、按键变体 <kbd>Esc</kbd>、高亮与删除线
+            <input type="checkbox" checked disabled /> 引用块、行内 <code>code</code>、<kbd>Esc</kbd> 按键、高亮与删除线
           </li>
           <li class="task-list-item">
-            <input type="checkbox" checked disabled /> 任务列表自动升级为 <code>Checkbox</code>，原生 <code>&lt;details&gt;</code> 自动升级为 <code>Expander</code>
+            <input type="checkbox" checked disabled /> 任务列表自动升级为 <code>Checkbox</code>，<code>&lt;details&gt;</code> 自动升级为 <code>Expander</code>
           </li>
           <li class="task-list-item">
-            <input type="checkbox" /> 外部按需接入 Shiki / Prism 语法高亮（可点击勾选体验可交互任务项）
+            <input type="checkbox" /> 外部按需接入 Shiki / Prism 语法高亮（可点击勾选）
           </li>
         </ul>
 
-        <Alert variant="quote" tone="tertiary" title="提示 · 混排活组件">
-          由于 <code>.lds-prose</code> 使用 <code>:where()</code> 低特异性选择器并排除了组件根类，你可以在 Markdown 文档中直接混排
-          <code>Alert</code>、<code>CodeBlock</code>、<code>DataTable</code> 或任意交互式演示。
+        <Alert variant="quote" tone="tertiary" title="提示">
+          可在 Markdown 文档中直接混排 <code>Alert</code>、<code>CodeBlock</code>、<code>DataTable</code> 等组件。
         </Alert>
 
         <h3>核心令牌对照</h3>
@@ -264,22 +248,22 @@
         </ol>
 
         <details open>
-          <summary>查看 .markdown-alert 自动升级为带图标 Alert (quote)</summary>
+          <summary>.markdown-alert 自动映射为 Alert (quote)</summary>
           <div class="markdown-alert markdown-alert-note">
             <p class="markdown-alert-title">NOTE</p>
-            <p>外部 Markdown 管线输出的标准 GitHub <code>.markdown-alert</code> HTML，在 <code>&lt;Prose&gt;</code> 内会自动升级为真正的带图标 <code>Alert (quote)</code> 组件。</p>
+            <p>标准 GitHub <code>.markdown-alert</code> HTML 在 <code>&lt;Prose&gt;</code> 内会自动升级为带图标的 <code>Alert</code>。</p>
           </div>
           <div class="markdown-alert markdown-alert-tip">
             <p class="markdown-alert-title">TIP</p>
-            <p>支持 <code>note</code>、<code>tip</code>、<code>important</code>、<code>warning</code>、<code>caution</code> 五种 GFM Alert 语义自动映射。</p>
+            <p>支持 <code>note</code>、<code>tip</code>、<code>important</code>、<code>warning</code>、<code>caution</code> 五种语义类型。</p>
           </div>
           <div class="markdown-alert markdown-alert-warning">
             <p class="markdown-alert-title">WARNING</p>
-            <p>色条、图标、字号与紧凑密度完全复用 <code>Alert</code> 与 <code>Icon</code>，不维护两套重复样式。</p>
+            <p>样式与紧凑密度直接复用 <code>Alert</code> 与 <code>Icon</code> 组件。</p>
           </div>
           <div class="markdown-alert markdown-alert-caution">
             <p class="markdown-alert-title">CAUTION</p>
-            <p>渲染不可信用户输入生成的 HTML 时，请在写入 <code>&#123;@html&#125;</code> 前完成安全清洗。</p>
+            <p>渲染不可信 HTML 前请先完成安全清洗。</p>
           </div>
         </details>
       </Prose>

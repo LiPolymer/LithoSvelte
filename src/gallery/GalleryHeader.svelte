@@ -116,10 +116,10 @@
         bind:value={density}
         aria-label="Gallery 密度"
       >
-        <Tooltip content="紧凑密度 (2 / 1.75rem)">
+        <Tooltip content="紧凑密度">
           <GhostButton value="compact">紧凑</GhostButton>
         </Tooltip>
-        <Tooltip content="舒适密度 (2.375 / 2rem)">
+        <Tooltip content="舒适密度">
           <GhostButton value="comfortable">舒适</GhostButton>
         </Tooltip>
       </ButtonGroup>

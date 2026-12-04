@@ -94,14 +94,7 @@
 </script>
 
 <div class="section-stages">
-  <DemoStage
-    title="内联提示 (Alert)"
-    hints={[
-      { keys: 'soft (默认)', label: '无外框纯低饱和底色' },
-      { keys: 'quote', label: '左侧色条引用式提示' },
-      { keys: 'emphasized / outline', label: '带边框强调与透明描边' },
-    ]}
-  >
+  <DemoStage title="内联提示 (Alert)">
     {#snippet meta()}
       <Badge icon="information-o" variant="outline">
         {bannerOpen ? '可关闭横幅已显示' : '已关闭'}
@@ -110,15 +103,15 @@
 
     <div class="alert-stack">
       <Alert tone="neutral" title="默认无框 (soft · neutral)">
-        移除外框作为默认样式，保持低饱和低对比 chrome，把阅读焦点留给标题与正文信息。
+        默认无外框样式，适合常规信息提示。
       </Alert>
 
       <Alert tone="primary" title="主要提示 (soft · primary)">
-        动态配色随主题种子自动推导，适合承载常规上下文引导。
+        跟随当前主题主色显示上下文引导。
       </Alert>
 
       <Alert tone="tertiary" variant="quote" title="引用色条 (quote · 默认无图标)">
-        左侧独立语义色条已承担视觉锚点，默认不显示图标，更贴近文档引用块与紧凑说明。
+        左侧带语义色条的引用样式，默认不显示图标。
       </Alert>
 
       <Alert
@@ -127,11 +120,11 @@
         icon={false}
         title="无图标模式 (soft · icon=false)"
       >
-        任意变体均可传入 <code>icon=&#123;false&#125;</code> 隐藏图标，或在 <code>quote</code> 上显式传入图标名启用。
+        可通过 <code>icon=&#123;false&#125;</code> 隐藏图标，或在 <code>quote</code> 上显式传入图标名。
       </Alert>
 
       <Alert tone="secondary" variant="outline" title="描边变体 (outline · secondary)">
-        透明背景配轻描边，适合嵌在已有填充色的卡片或侧边工作区中。
+        透明底色配细描边，适合嵌在已有填充的容器中。
       </Alert>
 
       {#if bannerOpen}
@@ -143,7 +136,7 @@
           dismissLabel="关闭错误提示"
           bind:open={bannerOpen}
         >
-          填充底色叠加语义外框用于高优先级提醒：目标端点返回 503，系统将在 30 秒后自动重试。
+          目标端点返回 503，系统将在 30 秒后自动重试。
           {#snippet actions()}
             <TonalButton onclick={() => fireToast('primary')}>
               立即重试
@@ -164,10 +157,7 @@
 
   <DemoStage
     title="非阻塞轻提示 (Toast)"
-    hints={[
-      { keys: '悬停 / 聚焦', label: '自动暂停倒计时' },
-      { keys: '纯裁切展开', label: '无入场透明度渐入' },
-    ]}
+    hints={[{ keys: '悬停 / 聚焦', label: '自动暂停倒计时' }]}
   >
     {#snippet meta()}
       <Badge icon="notifications" tone="primary">{lastToastEvent}</Badge>
@@ -200,13 +190,7 @@
     </div>
   </DemoStage>
 
-  <DemoStage
-    title="加载与进度 (Spinner / Progress)"
-    hints={[
-      { keys: 'tone="current"', label: '继承按钮文本色' },
-      { keys: 'indeterminate', label: '未知耗时流式进度' },
-    ]}
-  >
+  <DemoStage title="加载与进度 (Spinner / Progress)">
     {#snippet meta()}
       <Badge icon="hourglass" variant="outline">{buildProgress}%</Badge>
     {/snippet}

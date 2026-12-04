@@ -13,7 +13,7 @@
       </div>
       <div class="card-sample__body">
         <h4>安静分组</h4>
-        <p>融入父容器，保持内容节奏。</p>
+        <p>低对比度背景，适合轻量内容分组。</p>
       </div>
       <div class="card-sample__foot">
         <TonalButton onclick={() => (subtleActionCount += 1)}>
@@ -28,7 +28,7 @@
       </div>
       <div class="card-sample__body">
         <h4>高密度摘要</h4>
-        <p>当相邻分组需要区分时，使用更明确的表面。</p>
+        <p>填充底色容器，用于区分相邻内容区块。</p>
       </div>
       <div class="card-sample__foot">
         <code>as="article" · density="compact"</code>
@@ -41,7 +41,7 @@
       </div>
       <div class="card-sample__body">
         <h4>明确边界</h4>
-        <p>保持填充安静，让容器边缘承担区分作用。</p>
+        <p>透明底色配细描边，突出容器边界。</p>
       </div>
       <div class="card-sample__foot">
         <code>variant="outlined"</code>

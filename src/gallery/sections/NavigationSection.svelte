@@ -195,7 +195,7 @@
         <TabPanel value="tokens">
           <div class="tab-copy">
             <strong>色彩令牌</strong>
-            <p>Material 种子色驱动全部语义表面与状态图层。</p>
+            <p>根据当前主题种子色自动生成界面配色。</p>
           </div>
         </TabPanel>
         <TabPanel value="motion">

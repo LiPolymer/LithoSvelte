@@ -375,7 +375,6 @@
   {#if id === 'overview'}
     <OverviewSection
       {theme}
-      {density}
       onNavigate={(targetId) => void navigateToSection(targetId)}
       onShowAll={() => showAllSections()}
     />
@@ -488,7 +487,7 @@
 
         <div class="gallery-sidebar__foot">
           <span>
-            {resolvedDensity === 'compact' ? '紧凑 2 / 1.75rem' : '舒适 2.375 / 2rem'}
+            {resolvedDensity === 'compact' ? '紧凑密度' : '舒适密度'}
           </span>
           <kbd>↑ ↓</kbd>
         </div>

@@ -35,16 +35,14 @@
     sectionById,
     type GallerySectionId,
   } from '../catalog'
-  import type { GalleryDensityMode } from '../GalleryHeader.svelte'
 
   export interface OverviewSectionProps {
     theme: ThemeConfig
-    density: GalleryDensityMode
     onNavigate: (id: GallerySectionId) => void
     onShowAll: () => void
   }
 
-  let { theme, density, onNavigate, onShowAll }: OverviewSectionProps = $props()
+  let { theme, onNavigate, onShowAll }: OverviewSectionProps = $props()
 
   let railValue = $state<NavigationRailValue | undefined>('ws-tasks')
   let railExpanded = $state(false)
@@ -69,8 +67,8 @@
   let tasks = $state<MiniTask[]>([
     {
       id: 'tokens',
-      title: '令牌密度校准',
-      meta: 'tokens.css · 24 项尺寸令牌',
+      title: '主题令牌校准',
+      meta: 'tokens.css · 尺寸与间距',
       time: '4 分钟',
       tone: 'primary',
       status: '进行中',
@@ -79,7 +77,7 @@
     },
     {
       id: 'keyboard',
-      title: '复合控件键盘漫游',
+      title: '键盘焦点与快捷键',
       meta: 'List · Toolbar · Tabs',
       time: '18 分钟',
       tone: 'tertiary',
@@ -89,7 +87,7 @@
     },
     {
       id: 'overlay',
-      title: '浮层堆叠与焦点恢复',
+      title: '浮层与弹窗交互',
       meta: 'Dialog · Menu · Tooltip',
       time: '1 小时',
       tone: 'neutral',
@@ -174,16 +172,8 @@
 <div class="overview-stack">
   <section class="overview-hero" aria-labelledby="overview-title">
     <div class="overview-hero__copy">
-      <div class="overview-hero__eyebrow">
-        <Badge icon="applications" tone="primary">16 组交互实验</Badge>
-        <Badge icon="scale" variant="outline">
-          {density === 'compact' ? '紧凑 · 2 / 1.75rem' : '舒适 · 2.375 / 2rem'}
-        </Badge>
-        <Badge icon="keyboard" tone="secondary">键盘优先</Badge>
-      </div>
-
       <h1 id="overview-title">Litho Controls Gallery</h1>
-      <p>Svelte 5 控件画廊 · 动态 Material 色彩与密度切换预览。</p>
+      <p>Svelte 5 组件与动态主题预览。</p>
     </div>
 
     <div class="overview-hero__actions">
@@ -198,7 +188,7 @@
   </section>
 
   <DemoStage
-    title="协同工作台"
+    title="工作台示例"
     hints={[
       { keys: '↑ ↓', label: '导航列表或侧栏' },
       { keys: 'Tab', label: '在组件组间切换' },
@@ -328,7 +318,7 @@
             <div class="mini-app__notes">
               <strong>工作区备注</strong>
               <p>
-                当前工作区包含 24 项尺寸令牌，支持动态种子色与双密度切换。
+                支持动态种子色与双密度切换的工作台示例。
               </p>
             </div>
           </TabPanel>
@@ -456,13 +446,7 @@
   .overview-hero__copy {
     display: grid;
     max-width: 42rem;
-    gap: 0.5rem;
-  }
-
-  .overview-hero__eyebrow {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
+    gap: 0.4rem;
   }
 
   .overview-hero__copy h1 {

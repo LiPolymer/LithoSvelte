@@ -134,15 +134,9 @@
 </script>
 
 <div class="section-stages">
-  <DemoStage
-    title="HCT 动态图表色板"
-    hints={[
-      { keys: '顶栏切换种子色', label: '6 个序列色按 HCT 和谐重算' },
-      { keys: '亮 / 暗模式', label: '自动匹配统一可读明度' },
-    ]}
-  >
+  <DemoStage title="图表色板">
     {#snippet meta()}
-      <Badge icon="chart" variant="outline">6 序列 HCT 派生</Badge>
+      <Badge icon="chart" variant="outline">6 序列色板</Badge>
     {/snippet}
 
     <div class="palette-strip">
@@ -223,10 +217,7 @@
 
   <DemoStage
     title="迷你趋势图与环形占比 (Sparkline / DonutChart)"
-    hints={[
-      { keys: 'Sparkline', label: '适配指标卡、列表与表格单元格' },
-      { keys: 'DonutChart', label: '悬停或点击图例锁定高亮切片' },
-    ]}
+    hints={[{ keys: '点击图例', label: '高亮对应切片' }]}
   >
     <div class="combo-grid">
       <div class="combo-card">
