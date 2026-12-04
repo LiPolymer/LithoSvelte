@@ -2,6 +2,7 @@
   import { createRawSnippet, mount, unmount, type Snippet } from 'svelte'
   import type { HTMLAttributes } from 'svelte/elements'
   import Alert, { type AlertTone } from './Alert.svelte'
+  import Checkbox from './Checkbox.svelte'
   import Expander from './Expander.svelte'
 
   export type ProseElement = 'div' | 'article' | 'section'
@@ -14,6 +15,7 @@
     as?: ProseElement
     enhanceMarkdownAlerts?: boolean
     enhanceDetails?: boolean
+    enhanceTaskLists?: boolean
     class?: string
   }
 
@@ -62,6 +64,7 @@
     as = 'div',
     enhanceMarkdownAlerts = true,
     enhanceDetails = true,
+    enhanceTaskLists = true,
     class: className = '',
     ...attributes
   }: ProseProps = $props()
@@ -88,7 +91,12 @@
 
   $effect(() => {
     const container = rootElement
-    if (!container || (!enhanceMarkdownAlerts && !enhanceDetails)) return
+    if (
+      !container ||
+      (!enhanceMarkdownAlerts && !enhanceDetails && !enhanceTaskLists)
+    ) {
+      return
+    }
 
     const mountedAlerts: Array<{
       instance: Record<string, unknown>
@@ -105,6 +113,12 @@
       summaryNode: Element | null
       summaryNodes: Node[]
       bodyNodes: Node[]
+    }> = []
+
+    const mountedCheckboxes: Array<{
+      instance: Record<string, unknown>
+      host: HTMLElement
+      original: HTMLInputElement
     }> = []
 
     function upgradeAlerts() {
@@ -220,9 +234,57 @@
       }
     }
 
+    function upgradeTaskLists() {
+      if (!container || !enhanceTaskLists) return
+
+      const targets = Array.from(
+        container.querySelectorAll<HTMLInputElement>(
+          'li > input[type="checkbox"]:not([data-lds-checkbox-enhanced]), li > p:first-child > input[type="checkbox"]:not([data-lds-checkbox-enhanced])',
+        ),
+      )
+
+      for (const el of targets) {
+        if (el.closest('.lds-checkbox')) continue
+
+        const host = document.createElement('span')
+        host.className = 'lds-prose__checkbox-host'
+        host.dataset.ldsCheckboxEnhanced = 'true'
+
+        const initialChecked = el.checked
+        const initialIndeterminate = el.indeterminate
+        const isDisabled = el.disabled
+        const inputName = el.name || undefined
+        const inputValue = el.getAttribute('value') ?? undefined
+        const ariaLabel = el.getAttribute('aria-label') ?? undefined
+
+        el.dataset.ldsCheckboxEnhanced = 'true'
+        el.replaceWith(host)
+
+        const instance = mount(Checkbox, {
+          target: host,
+          props: {
+            checked: initialChecked,
+            indeterminate: initialIndeterminate,
+            disabled: isDisabled,
+            name: inputName,
+            value: inputValue,
+            'aria-label': ariaLabel,
+            class: 'lds-prose__task-checkbox',
+          },
+        })
+
+        mountedCheckboxes.push({
+          instance,
+          host,
+          original: el,
+        })
+      }
+    }
+
     function upgradeAll() {
       upgradeAlerts()
       upgradeDetails()
+      upgradeTaskLists()
     }
 
     upgradeAll()
@@ -234,6 +296,15 @@
 
     return () => {
       observer.disconnect()
+
+      for (let i = mountedCheckboxes.length - 1; i >= 0; i -= 1) {
+        const entry = mountedCheckboxes[i]
+        void unmount(entry.instance)
+        delete entry.original.dataset.ldsCheckboxEnhanced
+        if (entry.host.isConnected) {
+          entry.host.replaceWith(entry.original)
+        }
+      }
 
       for (let i = mountedExpanders.length - 1; i >= 0; i -= 1) {
         const entry = mountedExpanders[i]

@@ -200,13 +200,13 @@
             <input type="checkbox" checked disabled /> 标题层级 <code>h1</code>–<code>h6</code>（无默认底线）与锚点滚动偏移
           </li>
           <li class="task-list-item">
-            <input type="checkbox" checked disabled /> 引用块、行内 <code>code</code>、按键 <kbd>Esc</kbd>、高亮与删除线
+            <input type="checkbox" checked disabled /> 引用块、行内 <code>code</code>、按键变体 <kbd>Esc</kbd>、高亮与删除线
           </li>
           <li class="task-list-item">
-            <input type="checkbox" checked disabled /> 静态文档表格、嵌套列表与原生 <code>&lt;details&gt;</code> 折叠块
+            <input type="checkbox" checked disabled /> 任务列表自动升级为 <code>Checkbox</code>，原生 <code>&lt;details&gt;</code> 自动升级为 <code>Expander</code>
           </li>
           <li class="task-list-item">
-            <input type="checkbox" disabled /> 外部按需接入 Shiki / Prism 语法高亮（直接通过 <code>children</code> 传入）
+            <input type="checkbox" /> 外部按需接入 Shiki / Prism 语法高亮（可点击勾选体验可交互任务项）
           </li>
         </ul>
 

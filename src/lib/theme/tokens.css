@@ -689,8 +689,8 @@
     --color-lds-prose-quote-surface: color-mix(in srgb, var(--md-sys-color-secondary) 5%, transparent);
     --color-lds-prose-quote-bar: color-mix(in srgb, var(--md-sys-color-primary) 62%, var(--md-sys-color-outline));
     --color-lds-prose-mark: color-mix(in srgb, var(--md-sys-color-tertiary) 18%, transparent);
-    --color-lds-prose-kbd-surface: color-mix(in srgb, var(--md-sys-color-secondary) 7%, var(--md-sys-color-surface));
-    --color-lds-prose-kbd-border: color-mix(in srgb, var(--md-sys-color-outline-variant) 75%, transparent);
+    --color-lds-prose-kbd-surface: var(--color-lds-prose-code-surface);
+    --color-lds-prose-kbd-border: color-mix(in srgb, var(--md-sys-color-outline-variant) 78%, transparent);
 
     --color-lds-card-subtle: color-mix(in srgb, var(--md-sys-color-secondary) 5%, transparent);
     --color-lds-card-filled: color-mix(in srgb, var(--md-sys-color-secondary) 8%, var(--md-sys-color-surface));
