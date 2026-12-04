@@ -3,6 +3,8 @@
     Alert,
     Badge,
     CodeBlock,
+    Expander,
+    Icon,
     Prose,
     Switch,
     toast,
@@ -11,6 +13,7 @@
 
   let showLineNumbers = $state(true)
   let copyCount = $state(0)
+  let advancedOpen = $state(true)
 
   const installSnippet = `pnpm add github:LithiumFish/Litho#v0.1.0`
 
@@ -43,6 +46,66 @@
 </script>
 
 <div class="section-stages">
+  <DemoStage
+    title="折叠面板 (Expander)"
+    hints={[
+      { keys: 'subtle / outlined / ghost', label: '三种容器层级' },
+      { keys: '0fr → 1fr', label: '与导航树同源的固定顶边裁切动效' },
+    ]}
+  >
+    {#snippet meta()}
+      <Badge icon="chevron-down" variant="outline">
+        {advancedOpen ? '受控面板已展开' : '受控面板已收起'}
+      </Badge>
+    {/snippet}
+
+    <div class="expander-stack">
+      <Expander
+        title="高级构建选项 (subtle · 默认)"
+        description="受控 bind:open，支持图标与右侧附属徽标。"
+        bind:open={advancedOpen}
+      >
+        {#snippet leading()}
+          <Icon name="settings" size={14} />
+        {/snippet}
+        {#snippet trailing()}
+          <Badge icon="check" tone="primary">已启用</Badge>
+        {/snippet}
+        <p class="expander-demo-text">
+          <code>Expander</code> 复用了 <code>NavigationTree</code> 的固定顶边垂直裁切展开动效，同时也可由
+          <code>&lt;Prose&gt;</code> 自动将文档内的原生 <code>&lt;details&gt;</code> 原地升级为同一套控件。
+        </p>
+      </Expander>
+
+      <Expander
+        variant="outlined"
+        title="描边变体 (outlined)"
+        description="透明底色配细描边，适合嵌在已有填充色的卡片区域中。"
+      >
+        <p class="expander-demo-text">
+          收起态下内容区自动设置 <code>inert</code> 与 <code>aria-hidden</code>，防止 Tab 焦点误入不可见控件。
+        </p>
+      </Expander>
+
+      <Expander
+        variant="ghost"
+        title="无框变体 (ghost)"
+      >
+        <p class="expander-demo-text">
+          去除了外框和分割线，正文自动与标题文本左缘对齐，适合 FAQ 或次级折叠说明。
+        </p>
+      </Expander>
+
+      <Expander
+        title="禁用状态 (disabled)"
+        description="不可展开，不响应悬停或键盘触发。"
+        disabled
+      >
+        <p class="expander-demo-text">不可见内容。</p>
+      </Expander>
+    </div>
+  </DemoStage>
+
   <DemoStage
     title="代码块组件 (CodeBlock)"
     hints={[
@@ -255,5 +318,17 @@
     border: 0.1rem solid var(--color-lds-card-outline);
     border-radius: var(--lds-shape-rest);
     background: var(--md-sys-color-surface);
+  }
+
+  .expander-stack {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .expander-demo-text {
+    margin: 0;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.8rem;
+    line-height: 1.5;
   }
 </style>

@@ -1994,8 +1994,23 @@
 .lds-prose .lds-prose__alert-host,
 .lds-prose > .lds-alert,
 .lds-prose :where(details) .lds-prose__alert-host,
-.lds-prose :where(details) .lds-alert {
+.lds-prose :where(details) .lds-alert,
+.lds-prose .lds-prose__expander-host,
+.lds-prose > .lds-expander {
     margin-block: var(--lds-prose-block-gap);
+}
+
+.lds-expander__content .lds-prose__alert-host,
+.lds-expander__content > .lds-alert {
+    margin-block: var(--lds-prose-block-gap);
+}
+
+.lds-expander__content > :first-child {
+    margin-block-start: 0;
+}
+
+.lds-expander__content > :last-child {
+    margin-block-end: 0;
 }
 
 /* Fallback for standalone CSS-only .lds-prose without <Prose> enhancement */

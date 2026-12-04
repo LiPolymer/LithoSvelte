@@ -78,10 +78,12 @@
 - Documentation and prose: Prose (`.lds-prose` GFM typography layer using
   low-specificity `:where()` selectors so embedded Litho controls stay isolated,
   borderless headings, full container width by default, inset-bar blockquotes,
-  `.markdown-alert`, tables, task lists, and `<details>` disclosures) and
-  CodeBlock (filename/language header, optional non-selectable line numbers,
-  clipboard copy feedback, and `children` support for external syntax
-  highlighters).
+  tables, task lists, and automatic upgrades for `.markdown-alert` → `Alert`
+  and `<details>` → `Expander`), Expander (`subtle`/`outlined`/`ghost`
+  collapsible disclosure with `0fr`/`1fr` vertical clip motion and `inert`
+  collapsed panels), and CodeBlock (filename/language header, optional
+  non-selectable line numbers, clipboard copy feedback, and `children` support
+  for external syntax highlighters).
 - Navigation primitives: NavigationTree/NavigationTreeItem for hierarchical
   destinations, NavigationRail/NavigationRailItem for icon-only high-frequency
   top-level destinations, and Tabs/Tab/TabPanel for peer views.

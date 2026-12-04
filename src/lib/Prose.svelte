@@ -2,6 +2,7 @@
   import { createRawSnippet, mount, unmount, type Snippet } from 'svelte'
   import type { HTMLAttributes } from 'svelte/elements'
   import Alert, { type AlertTone } from './Alert.svelte'
+  import Expander from './Expander.svelte'
 
   export type ProseElement = 'div' | 'article' | 'section'
 
@@ -12,6 +13,7 @@
     children: Snippet
     as?: ProseElement
     enhanceMarkdownAlerts?: boolean
+    enhanceDetails?: boolean
     class?: string
   }
 
@@ -59,6 +61,7 @@
     children,
     as = 'div',
     enhanceMarkdownAlerts = true,
+    enhanceDetails = true,
     class: className = '',
     ...attributes
   }: ProseProps = $props()
@@ -73,11 +76,21 @@
     )
   }
 
+  function makeNodesSnippet(nodes: Node[]) {
+    if (nodes.length === 0) return undefined
+    return createRawSnippet(() => ({
+      render: () => '<span></span>',
+      setup(placeholder) {
+        placeholder.replaceWith(...nodes)
+      },
+    }))
+  }
+
   $effect(() => {
     const container = rootElement
-    if (!container || !enhanceMarkdownAlerts) return
+    if (!container || (!enhanceMarkdownAlerts && !enhanceDetails)) return
 
-    const mounted: Array<{
+    const mountedAlerts: Array<{
       instance: Record<string, unknown>
       host: HTMLElement
       original: HTMLElement
@@ -85,8 +98,17 @@
       bodyNodes: Node[]
     }> = []
 
+    const mountedExpanders: Array<{
+      instance: Record<string, unknown>
+      host: HTMLElement
+      original: HTMLDetailsElement
+      summaryNode: Element | null
+      summaryNodes: Node[]
+      bodyNodes: Node[]
+    }> = []
+
     function upgradeAlerts() {
-      if (!container) return
+      if (!container || !enhanceMarkdownAlerts) return
 
       const targets = Array.from(
         container.querySelectorAll<HTMLElement>(
@@ -115,16 +137,6 @@
         host.className = 'lds-prose__alert-host'
         host.dataset.ldsAlertEnhanced = 'true'
 
-        const bodySnippet =
-          bodyNodes.length > 0
-            ? createRawSnippet(() => ({
-                render: () => '<span></span>',
-                setup(placeholder) {
-                  placeholder.replaceWith(...bodyNodes)
-                },
-              }))
-            : undefined
-
         el.dataset.ldsAlertEnhanced = 'true'
         el.replaceWith(host)
 
@@ -135,11 +147,11 @@
             tone: preset.tone,
             icon: preset.icon,
             title: titleText,
-            children: bodySnippet,
+            children: makeNodesSnippet(bodyNodes),
           },
         })
 
-        mounted.push({
+        mountedAlerts.push({
           instance,
           host,
           original: el,
@@ -149,16 +161,96 @@
       }
     }
 
-    upgradeAlerts()
+    function upgradeDetails() {
+      if (!container || !enhanceDetails) return
+
+      // Process deepest <details> first so nested disclosures upgrade cleanly.
+      const targets = Array.from(
+        container.querySelectorAll<HTMLDetailsElement>(
+          'details:not([data-lds-expander-enhanced])',
+        ),
+      ).reverse()
+
+      for (const el of targets) {
+        if (el.closest('.lds-expander')) continue
+
+        const summaryNode = el.querySelector(':scope > summary')
+        const summaryNodes = summaryNode
+          ? Array.from(summaryNode.childNodes)
+          : []
+        const bodyNodes = Array.from(el.childNodes).filter(
+          (node) =>
+            node !== summaryNode &&
+            !(node.nodeType === Node.TEXT_NODE && !node.textContent?.trim()),
+        )
+
+        const host = document.createElement('div')
+        host.className = 'lds-prose__expander-host'
+        host.dataset.ldsExpanderEnhanced = 'true'
+
+        const initialOpen = el.open
+        el.dataset.ldsExpanderEnhanced = 'true'
+        el.replaceWith(host)
+
+        const bodySnippet =
+          makeNodesSnippet(bodyNodes) ??
+          createRawSnippet(() => ({
+            render: () => '<span></span>',
+            setup() {},
+          }))
+
+        const instance = mount(Expander, {
+          target: host,
+          props: {
+            open: initialOpen,
+            title: summaryNodes.length === 0 ? 'Details' : undefined,
+            summary: makeNodesSnippet(summaryNodes),
+            children: bodySnippet,
+          },
+        })
+
+        mountedExpanders.push({
+          instance,
+          host,
+          original: el,
+          summaryNode,
+          summaryNodes,
+          bodyNodes,
+        })
+      }
+    }
+
+    function upgradeAll() {
+      upgradeAlerts()
+      upgradeDetails()
+    }
+
+    upgradeAll()
 
     const observer = new MutationObserver(() => {
-      upgradeAlerts()
+      upgradeAll()
     })
     observer.observe(container, { childList: true, subtree: true })
 
     return () => {
       observer.disconnect()
-      for (const entry of mounted) {
+
+      for (let i = mountedExpanders.length - 1; i >= 0; i -= 1) {
+        const entry = mountedExpanders[i]
+        void unmount(entry.instance)
+        delete entry.original.dataset.ldsExpanderEnhanced
+        if (entry.summaryNode) {
+          entry.summaryNode.append(...entry.summaryNodes)
+          entry.original.append(entry.summaryNode)
+        }
+        entry.original.append(...entry.bodyNodes)
+        if (entry.host.isConnected) {
+          entry.host.replaceWith(entry.original)
+        }
+      }
+
+      for (let i = mountedAlerts.length - 1; i >= 0; i -= 1) {
+        const entry = mountedAlerts[i]
         void unmount(entry.instance)
         delete entry.original.dataset.ldsAlertEnhanced
         if (entry.titleNode) entry.original.append(entry.titleNode)
