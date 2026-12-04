@@ -75,6 +75,13 @@
   tabular numbers, keyboard inspection (`role="slider"`), legend toggling, and a
   six-color HCT-derived chart palette (`--color-lds-chart-1`..`6`) computed in
   `materialTheme.ts` from the active theme seed.
+- Documentation and prose: Prose (`.lds-prose` GFM typography layer using
+  low-specificity `:where()` selectors so embedded Litho controls stay isolated,
+  borderless headings, full container width by default, inset-bar blockquotes,
+  `.markdown-alert`, tables, task lists, and `<details>` disclosures) and
+  CodeBlock (filename/language header, optional non-selectable line numbers,
+  clipboard copy feedback, and `children` support for external syntax
+  highlighters).
 - Navigation primitives: NavigationTree/NavigationTreeItem for hierarchical
   destinations, NavigationRail/NavigationRailItem for icon-only high-frequency
   top-level destinations, and Tabs/Tab/TabPanel for peer views.

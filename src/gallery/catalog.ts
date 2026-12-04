@@ -12,6 +12,7 @@ export type GallerySectionId =
   | 'badge-tag'
   | 'card'
   | 'charts'
+  | 'prose'
   | 'navigation'
   | 'menu'
   | 'popover'
@@ -197,8 +198,19 @@ export const gallerySections: readonly GallerySectionMeta[] = [
     components: ['LineChart', 'BarChart', 'DonutChart', 'Sparkline'],
   },
   {
-    id: 'navigation',
+    id: 'prose',
     index: '13',
+    group: 'collections',
+    groupLabel: '集合',
+    title: '文档排版与代码块',
+    navLabel: '文档与代码块',
+    icon: 'book',
+    summary: 'GFM Markdown 排版层、引用折叠块与可复制代码块。',
+    components: ['Prose', 'CodeBlock'],
+  },
+  {
+    id: 'navigation',
+    index: '14',
     group: 'navigation',
     groupLabel: '导航',
     title: '树、导航栏与标签页',
@@ -217,7 +229,7 @@ export const gallerySections: readonly GallerySectionMeta[] = [
   },
   {
     id: 'menu',
-    index: '14',
+    index: '15',
     group: 'overlays',
     groupLabel: '浮层与布局',
     title: '菜单',
@@ -237,7 +249,7 @@ export const gallerySections: readonly GallerySectionMeta[] = [
   },
   {
     id: 'popover',
-    index: '15',
+    index: '16',
     group: 'overlays',
     groupLabel: '浮层与布局',
     title: '弹层',
@@ -248,7 +260,7 @@ export const gallerySections: readonly GallerySectionMeta[] = [
   },
   {
     id: 'dialog',
-    index: '16',
+    index: '17',
     group: 'overlays',
     groupLabel: '浮层与布局',
     title: '对话框',
@@ -259,7 +271,7 @@ export const gallerySections: readonly GallerySectionMeta[] = [
   },
   {
     id: 'feedback',
-    index: '17',
+    index: '18',
     group: 'overlays',
     groupLabel: '浮层与布局',
     title: '反馈、提示与进度',
@@ -270,7 +282,7 @@ export const gallerySections: readonly GallerySectionMeta[] = [
   },
   {
     id: 'split-pane',
-    index: '18',
+    index: '19',
     group: 'overlays',
     groupLabel: '浮层与布局',
     title: '分割面板',
@@ -298,7 +310,7 @@ export const galleryGroups: readonly GalleryGroupMeta[] = [
     id: 'collections',
     label: '集合与展示',
     icon: 'list-bulleted',
-    items: ['list', 'data-table', 'badge-tag', 'card', 'charts'],
+    items: ['list', 'data-table', 'badge-tag', 'card', 'charts', 'prose'],
   },
   {
     id: 'navigation',

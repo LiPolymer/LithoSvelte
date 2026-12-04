@@ -37,6 +37,7 @@
   import NavigationSection from './gallery/sections/NavigationSection.svelte'
   import OverviewSection from './gallery/sections/OverviewSection.svelte'
   import PopoverSection from './gallery/sections/PopoverSection.svelte'
+  import ProseSection from './gallery/sections/ProseSection.svelte'
   import SelectionSection from './gallery/sections/SelectionSection.svelte'
   import SplitPaneSection from './gallery/sections/SplitPaneSection.svelte'
   import TextFieldSection from './gallery/sections/TextFieldSection.svelte'
@@ -402,6 +403,8 @@
     <CardSection />
   {:else if id === 'charts'}
     <ChartsSection />
+  {:else if id === 'prose'}
+    <ProseSection />
   {:else if id === 'navigation'}
     <NavigationSection />
   {:else if id === 'menu'}
