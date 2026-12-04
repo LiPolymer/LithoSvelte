@@ -106,7 +106,9 @@
             : undefined
 
         const bodyNodes = Array.from(el.childNodes).filter(
-          (node) => node !== titleNode,
+          (node) =>
+            node !== titleNode &&
+            !(node.nodeType === Node.TEXT_NODE && !node.textContent?.trim()),
         )
 
         const host = document.createElement('div')
