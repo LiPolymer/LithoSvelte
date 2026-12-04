@@ -6,7 +6,7 @@
     type CodeHighlighter,
     type CodeToken,
   } from './codeHighlight'
-  import Icon from './Icon.svelte'
+  import Icon, { type IconSource } from './Icon.svelte'
 
   export type CodeBlockProps = Omit<
     HTMLAttributes<HTMLDivElement>,
@@ -16,6 +16,7 @@
     children?: Snippet
     language?: string
     filename?: string
+    icon?: IconSource | false
     highlight?: boolean
     highlighter?: CodeHighlighter
     showLineNumbers?: boolean
@@ -31,6 +32,7 @@
     children,
     language,
     filename,
+    icon,
     highlight = true,
     highlighter,
     showLineNumbers = false,
@@ -46,6 +48,11 @@
   let copyTimer: ReturnType<typeof setTimeout> | undefined
 
   let hasHeader = $derived(Boolean(filename || language))
+  let resolvedFileIcon = $derived<IconSource | null>(
+    icon === false || (typeof icon === 'string' && icon.trim() === '')
+      ? null
+      : (icon ?? (filename ? 'doc-code' : null)),
+  )
   let highlightedLines = $derived.by<CodeToken[][]>(() => {
     if (children) return []
     if (highlight) {
@@ -122,13 +129,22 @@
     <div class="lds-code-block__header">
       <div class="lds-code-block__meta">
         {#if filename}
-          <Icon
-            name="doc-code"
-            size="var(--lds-code-block-icon-size)"
-            class="lds-code-block__file-icon"
-          />
+          {#if resolvedFileIcon}
+            <Icon
+              name={resolvedFileIcon}
+              size="var(--lds-code-block-icon-size)"
+              class="lds-code-block__file-icon"
+            />
+          {/if}
           <span class="lds-code-block__filename">{filename}</span>
         {:else if language}
+          {#if resolvedFileIcon}
+            <Icon
+              name={resolvedFileIcon}
+              size="var(--lds-code-block-icon-size)"
+              class="lds-code-block__file-icon"
+            />
+          {/if}
           <span class="lds-code-block__lang">{language}</span>
         {/if}
       </div>

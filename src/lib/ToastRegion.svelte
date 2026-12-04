@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
   import Icon from './Icon.svelte'
+  import { isEmptyIcon } from './icons.svelte'
   import { portal, type PortalTarget } from './internal/overlay/portal'
   import {
     toaster as defaultToaster,
@@ -76,7 +77,7 @@
           onfocusin={() => toaster.pause(item.id)}
           onfocusout={() => toaster.resume(item.id)}
         >
-          {#if item.icon}
+          {#if !isEmptyIcon(item.icon)}
             <span class="lds-toast__icon" aria-hidden="true">
               <Icon name={item.icon} size="var(--lds-toast-icon-size)" />
             </span>

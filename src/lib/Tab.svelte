@@ -2,6 +2,7 @@
   import type { Snippet } from 'svelte'
   import type { HTMLButtonAttributes } from 'svelte/elements'
   import Icon from './Icon.svelte'
+  import { isEmptyIcon, type IconSource } from './icons.svelte'
   import { getTabsContext, type TabsValue } from './tabsContext'
 
   type TabClickEvent = MouseEvent & {
@@ -24,7 +25,7 @@
   > & {
     children: Snippet
     value: TabsValue
-    icon?: string
+    icon?: IconSource
     class?: string
     disabled?: boolean
     onclick?: HTMLButtonAttributes['onclick']
@@ -67,7 +68,7 @@
   data-value={value}
   onclick={handleClick}
 >
-  {#if icon}
+  {#if !isEmptyIcon(icon)}
     <Icon name={icon} size="var(--lds-tab-icon-size)" />
   {/if}
 

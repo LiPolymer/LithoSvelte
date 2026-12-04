@@ -17,6 +17,12 @@ export { default as DonutChart } from './DonutChart.svelte'
 export { default as Expander } from './Expander.svelte'
 export { default as GhostButton } from './GhostButton.svelte'
 export { default as Icon } from './Icon.svelte'
+export {
+  clearRegisteredIcons,
+  registerIcon,
+  registerIcons,
+  unregisterIcon,
+} from './icons.svelte'
 export { default as IconButton } from './IconButton.svelte'
 export { default as LineChart } from './LineChart.svelte'
 export { default as List } from './List.svelte'
@@ -92,7 +98,14 @@ export type { DialogCloseProps } from './DialogClose.svelte'
 export type { DonutChartProps } from './DonutChart.svelte'
 export type { ExpanderProps, ExpanderVariant } from './Expander.svelte'
 export type { GhostButtonProps } from './GhostButton.svelte'
-export type { IconProps, IconSize } from './Icon.svelte'
+export type { IconProps } from './Icon.svelte'
+export type {
+  IconSize,
+  IconSource,
+  SvgIconDefinition,
+  SvgStrokeLinecap,
+  SvgStrokeLinejoin,
+} from './icons.svelte'
 export type {
   IconButtonProps,
   IconButtonSize,

@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
   import type { HTMLAttributes } from 'svelte/elements'
-  import Icon from './Icon.svelte'
+  import Icon, { type IconSource } from './Icon.svelte'
 
   export type BadgeTone =
     | 'neutral'
@@ -17,7 +17,7 @@
     'children' | 'class'
   > & {
     children: Snippet
-    icon: string
+    icon: IconSource
     tone?: BadgeTone
     variant?: BadgeVariant
     class?: string

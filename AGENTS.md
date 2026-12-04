@@ -63,7 +63,11 @@
   `createToaster` / `toast` for non-blocking notifications, Spinner for
   lightweight indeterminate loading indicators, and Progress for determinate or
   indeterminate progress bars.
-- Dense action and collection primitives: Icon, Tooltip, Toolbar,
+- Dense action and collection primitives: Icon (supports built-in `@gitlab/svgs`
+  names, `registerIcon`/`registerIcons` registry, external sprite `#symbol`
+  refs, `.svg` URLs via CSS mask or `<img>`, XSS-safe structured paths /
+  sanitized inline SVG, and Svelte `Snippet` children/props across all
+  `IconSource`-accepting components), Tooltip, Toolbar,
   ToolbarSeparator, List/ListItem, and DataTable/DataTableRow. DataTableSelectAll
   supplies its multiple-selection header control.
 - Badge is the compact, non-interactive metadata and status primitive. Tag
@@ -82,8 +86,9 @@
   and `<details>` → `Expander`), Expander (`subtle`/`outlined`/`ghost`
   collapsible disclosure with `0fr`/`1fr` vertical clip motion and `inert`
   collapsed panels), and CodeBlock (filename/language header, optional
-  non-selectable line numbers, clipboard copy feedback, and `children` support
-  for external syntax highlighters).
+  custom file `icon?: IconSource | false`, built-in dynamic-theme syntax
+  highlighting, optional non-selectable line numbers, clipboard copy feedback,
+  and `children` support for external syntax highlighters).
 - Navigation primitives: NavigationTree/NavigationTreeItem for hierarchical
   destinations, NavigationRail/NavigationRailItem for icon-only high-frequency
   top-level destinations, and Tabs/Tab/TabPanel for peer views.

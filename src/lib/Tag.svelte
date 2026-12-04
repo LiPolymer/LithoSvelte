@@ -3,6 +3,7 @@
   import type { HTMLAttributes } from 'svelte/elements'
   import type { BadgeTone, BadgeVariant } from './Badge.svelte'
   import Icon from './Icon.svelte'
+  import { isEmptyIcon, type IconSource } from './icons.svelte'
 
   export type TagRemoveEvent = MouseEvent & {
     currentTarget: EventTarget & HTMLButtonElement
@@ -15,7 +16,7 @@
     children: Snippet
     removeLabel: string
     onremove: (event: TagRemoveEvent) => void
-    icon?: string
+    icon?: IconSource
     tone?: BadgeTone
     variant?: BadgeVariant
     class?: string
@@ -47,7 +48,7 @@
   data-disabled={disabled || undefined}
 >
   <span class="lds-tag__body">
-    {#if icon}
+    {#if !isEmptyIcon(icon)}
       <Icon
         name={icon}
         size="var(--lds-tag-icon-size)"

@@ -18,6 +18,8 @@
 
   const installSnippet = `pnpm add github:LithiumFish/Litho#v0.1.0`
 
+  const customSvelteIcon = `<svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="3.5" width="19" height="17" rx="4" fill="#ff3e00" fill-opacity="0.16" stroke="#ff3e00" stroke-width="1.8"/><path d="M9.5 9L6.5 12l3 3M14.5 9l3 3-3 3" stroke="#ff3e00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+
   const usageSnippet = `<script lang="ts">
   import { Alert, CodeBlock, Prose } from 'litho'
   import 'litho/styles.css'
@@ -117,6 +119,7 @@
       <CodeBlock
         filename="src/routes/docs/+page.svelte"
         language="svelte"
+        icon={customSvelteIcon}
         code={usageSnippet}
         highlight={syntaxHighlight}
         {showLineNumbers}
@@ -128,6 +131,7 @@
       <div class="code-showcase__pair">
         <CodeBlock
           language="bash"
+          icon="terminal"
           code={installSnippet}
           highlight={syntaxHighlight}
           copyLabel="复制"
@@ -176,6 +180,7 @@
         <CodeBlock
           filename="terminal"
           language="bash"
+          icon="terminal"
           code={installSnippet}
           copyLabel="复制"
           copiedLabel="已复制"

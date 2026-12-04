@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
   import type { HTMLAttributes } from 'svelte/elements'
-  import Icon from './Icon.svelte'
+  import Icon, { type IconSource } from './Icon.svelte'
 
   export type AlertTone =
     | 'neutral'
@@ -21,7 +21,7 @@
     actions?: Snippet
     tone?: AlertTone
     variant?: AlertVariant
-    icon?: string | false
+    icon?: IconSource | false
     dismissible?: boolean
     dismissLabel?: string
     open?: boolean
@@ -53,8 +53,8 @@
     ...attributes
   }: AlertProps = $props()
 
-  let resolvedIcon = $derived(
-    icon === false || icon === ''
+  let resolvedIcon = $derived<IconSource | null>(
+    icon === false || (typeof icon === 'string' && icon.trim() === '')
       ? null
       : (icon ?? (variant === 'quote' ? null : DEFAULT_ICONS[tone])),
   )

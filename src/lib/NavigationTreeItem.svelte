@@ -2,6 +2,7 @@
   import type { Snippet } from 'svelte'
   import type { HTMLLiAttributes } from 'svelte/elements'
   import Icon from './Icon.svelte'
+  import { isEmptyIcon, type IconSource } from './icons.svelte'
   import {
     getNavigationTreeContext,
     getNavigationTreeLevel,
@@ -28,7 +29,7 @@
   > & {
     label: string
     value?: NavigationTreeValue
-    icon?: string
+    icon?: IconSource
     children?: Snippet
     class?: string
     disabled?: boolean
@@ -114,7 +115,7 @@
       {/if}
     </span>
 
-    {#if icon}
+    {#if !isEmptyIcon(icon)}
       <Icon
         name={icon}
         size="var(--lds-navigation-tree-icon-size)"

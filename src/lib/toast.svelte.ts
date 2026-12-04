@@ -1,3 +1,5 @@
+import type { IconSource } from './icons.svelte'
+
 export type ToastTone =
   | 'neutral'
   | 'primary'
@@ -22,7 +24,7 @@ export type ToastOptions = {
   title: string
   description?: string
   tone?: ToastTone
-  icon?: string | false
+  icon?: IconSource | false
   duration?: number
   dismissible?: boolean
   dismissLabel?: string
@@ -34,7 +36,7 @@ export type ToastRecord = {
   readonly title: string
   readonly description?: string
   readonly tone: ToastTone
-  readonly icon: string | false
+  readonly icon: IconSource | false
   readonly duration: number
   readonly dismissible: boolean
   readonly dismissLabel: string
@@ -168,8 +170,9 @@ export function createToaster(config: ToasterOptions = {}): Toaster {
     const id = options.id ?? `lds-toast-${nextToastSequence++}`
     const tone: ToastTone = options.tone ?? 'neutral'
     const duration = options.duration ?? defaultDuration
-    const resolvedIcon =
-      options.icon === false
+    const resolvedIcon: IconSource | false =
+      options.icon === false ||
+      (typeof options.icon === 'string' && options.icon.trim() === '')
         ? false
         : (options.icon ?? DEFAULT_TOAST_ICONS[tone])
 

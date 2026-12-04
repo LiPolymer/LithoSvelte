@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
   import type { HTMLButtonAttributes } from 'svelte/elements'
-  import Icon from './Icon.svelte'
+  import Icon, { type IconSource } from './Icon.svelte'
   import Tooltip, { type TooltipPlacement } from './Tooltip.svelte'
   import {
     getNavigationRailContext,
@@ -27,7 +27,7 @@
   > & {
     label: string
     value: NavigationRailValue
-    icon: string
+    icon: IconSource
     children?: Snippet
     class?: string
     disabled?: boolean

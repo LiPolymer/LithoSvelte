@@ -4,13 +4,13 @@
     getButtonGroupContext,
     isButtonGroupValue,
   } from './buttonGroupContext'
-  import Icon, { type IconSize } from './Icon.svelte'
+  import Icon, { type IconSize, type IconSource } from './Icon.svelte'
 
   export type IconButtonVariant = 'ghost' | 'tonal' | 'primary'
   export type IconButtonSize = 'compact' | 'default'
 
   export type IconButtonProps = Omit<HTMLButtonAttributes, 'children'> & {
-    icon: string
+    icon: IconSource
     label: string
     variant?: IconButtonVariant
     size?: IconButtonSize
