@@ -247,6 +247,15 @@
     --lds-code-block-meta-font-size: 0.72rem;
     --lds-code-block-icon-size: 0.875rem;
 
+    --lds-expander-header-min-height: 2.375rem;
+    --lds-expander-padding-inline: 0.75rem;
+    --lds-expander-padding-block: 0.5rem;
+    --lds-expander-content-padding-block: 0.75rem;
+    --lds-expander-gap: 0.5rem;
+    --lds-expander-chevron-size: 0.8rem;
+    --lds-expander-title-font-size: 0.875rem;
+    --lds-expander-description-font-size: 0.75rem;
+
     --lds-toolbar-gap: 0.2rem;
     --lds-toolbar-padding: 0.2rem;
     --lds-toolbar-separator-inset: 0.35rem;
@@ -431,6 +440,15 @@
     --lds-code-block-font-size: 0.76rem;
     --lds-code-block-meta-font-size: 0.6875rem;
     --lds-code-block-icon-size: 0.78rem;
+
+    --lds-expander-header-min-height: 2rem;
+    --lds-expander-padding-inline: 0.6rem;
+    --lds-expander-padding-block: 0.38rem;
+    --lds-expander-content-padding-block: 0.55rem;
+    --lds-expander-gap: 0.4rem;
+    --lds-expander-chevron-size: 0.72rem;
+    --lds-expander-title-font-size: 0.8125rem;
+    --lds-expander-description-font-size: 0.6875rem;
 
     --lds-badge-min-height: 1.125rem;
     --lds-badge-padding-inline: 0.2rem;
