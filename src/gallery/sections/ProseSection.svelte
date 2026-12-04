@@ -20,6 +20,11 @@
 
   const customSvelteIcon = `<svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="3.5" width="19" height="17" rx="4" fill="#ff3e00" fill-opacity="0.16" stroke="#ff3e00" stroke-width="1.8"/><path d="M9.5 9L6.5 12l3 3M14.5 9l3 3-3 3" stroke="#ff3e00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 
+  const tsImageIcon = {
+    src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2' y='2' width='20' height='20' rx='3.5' fill='%233178c6'/%3E%3Cpath d='M6.5 10.2h5.8M9.4 10.2v7.6M18 11.5c0-.9-.8-1.4-1.9-1.4-1.1 0-1.9.6-1.9 1.4 0 2 3.9 1.2 3.9 3.4 0 .9-.8 1.5-2 1.5-1.1 0-1.9-.6-2-1.4' stroke='%23fff' stroke-width='1.85' stroke-linecap='round'/%3E%3C/svg%3E",
+    mode: 'image' as const,
+  }
+
   const usageSnippet = `<script lang="ts">
   import { Alert, CodeBlock, Prose } from 'litho'
   import 'litho/styles.css'
@@ -185,6 +190,16 @@
           copyLabel="复制"
           copiedLabel="已复制"
           oncopy={() => handleCodeCopy('README 安装命令')}
+        />
+
+        <CodeBlock
+          filename="theme.config.ts"
+          language="ts"
+          icon={tsImageIcon}
+          code={plainSnippet}
+          copyLabel="复制"
+          copiedLabel="已复制"
+          oncopy={() => handleCodeCopy('README 主题配置')}
         />
 
         <h3>GFM 覆盖清单</h3>

@@ -2285,7 +2285,7 @@
     margin-block-end: 0.65rem;
 }
 
-.lds-prose :where(img) {
+.lds-prose :where(img):not(:where(.lds-icon, .lds-icon *)) {
     display: block;
     max-width: 100%;
     height: auto;
@@ -2299,7 +2299,7 @@
     margin-block: var(--lds-prose-block-gap);
 }
 
-.lds-prose :where(figure > img) {
+.lds-prose :where(figure > img):not(:where(.lds-icon, .lds-icon *)) {
     margin-block: 0;
 }
 
