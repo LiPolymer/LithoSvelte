@@ -210,6 +210,15 @@
     --lds-progress-gap: 0.3rem;
     --lds-progress-meta-font-size: 0.75rem;
 
+    --lds-chart-font-size: 0.72rem;
+    --lds-chart-legend-font-size: 0.75rem;
+    --lds-chart-legend-gap: 0.75rem;
+    --lds-chart-tooltip-padding-block: 0.4rem;
+    --lds-chart-tooltip-padding-inline: 0.55rem;
+    --lds-chart-bar-radius: 3;
+    --lds-chart-stroke-width: 1.85;
+    --lds-sparkline-height: 2rem;
+
     --lds-toolbar-gap: 0.2rem;
     --lds-toolbar-padding: 0.2rem;
     --lds-toolbar-separator-inset: 0.35rem;
@@ -370,6 +379,13 @@
     --lds-progress-height-md: 0.32rem;
     --lds-progress-gap: 0.22rem;
     --lds-progress-meta-font-size: 0.6875rem;
+
+    --lds-chart-font-size: 0.6875rem;
+    --lds-chart-legend-font-size: 0.6875rem;
+    --lds-chart-legend-gap: 0.55rem;
+    --lds-chart-tooltip-padding-block: 0.32rem;
+    --lds-chart-tooltip-padding-inline: 0.45rem;
+    --lds-sparkline-height: 1.75rem;
 
     --lds-badge-min-height: 1.125rem;
     --lds-badge-padding-inline: 0.2rem;
@@ -584,6 +600,19 @@
 
     --color-lds-spinner-track: color-mix(in srgb, currentColor 18%, transparent);
     --color-lds-progress-track: color-mix(in srgb, var(--md-sys-color-secondary) 14%, transparent);
+
+    --color-lds-chart-1: var(--md-sys-color-chart-1);
+    --color-lds-chart-2: var(--md-sys-color-chart-2);
+    --color-lds-chart-3: var(--md-sys-color-chart-3);
+    --color-lds-chart-4: var(--md-sys-color-chart-4);
+    --color-lds-chart-5: var(--md-sys-color-chart-5);
+    --color-lds-chart-6: var(--md-sys-color-chart-6);
+    --color-lds-chart-grid: color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+    --color-lds-chart-axis: var(--md-sys-color-on-surface-variant);
+    --color-lds-chart-crosshair: color-mix(in srgb, var(--md-sys-color-on-surface-variant) 55%, transparent);
+    --color-lds-chart-tooltip-surface: var(--color-lds-menu-surface);
+    --color-lds-chart-tooltip-border: var(--color-lds-menu-border);
+    --color-lds-chart-tooltip-shadow: var(--color-lds-menu-shadow);
 
     --color-lds-card-subtle: color-mix(in srgb, var(--md-sys-color-secondary) 5%, transparent);
     --color-lds-card-filled: color-mix(in srgb, var(--md-sys-color-secondary) 8%, var(--md-sys-color-surface));
