@@ -1181,6 +1181,7 @@
 
 .lds-toast {
     --lds-toast-accent: var(--color-lds-badge-neutral-content);
+    --lds-toast-bg: var(--color-lds-toast-surface);
     --lds-toast-border-color: var(--color-lds-toast-border);
 
     display: flex;
@@ -1190,7 +1191,7 @@
     border: 0.1rem solid var(--lds-toast-border-color);
     border-radius: var(--lds-shape-rest);
     color: var(--color-lds-toast-content);
-    background: var(--color-lds-toast-surface);
+    background: var(--lds-toast-bg);
     box-shadow: 0 0.5rem 1.4rem var(--color-lds-toast-shadow);
     -webkit-backdrop-filter: blur(var(--lds-tooltip-backdrop-blur));
     backdrop-filter: blur(var(--lds-tooltip-backdrop-blur));
@@ -1199,37 +1200,41 @@
 
 .lds-toast--primary {
     --lds-toast-accent: var(--color-lds-badge-primary-content);
+    --lds-toast-bg: color-mix(in srgb, var(--md-sys-color-primary) 11%, transparent);
     --lds-toast-border-color: color-mix(
         in srgb,
-        var(--color-lds-badge-primary-border) 38%,
-        var(--color-lds-toast-border)
+        var(--color-lds-badge-primary-border) 28%,
+        transparent
     );
 }
 
 .lds-toast--secondary {
     --lds-toast-accent: var(--color-lds-badge-secondary-content);
+    --lds-toast-bg: color-mix(in srgb, var(--md-sys-color-secondary) 14%, transparent);
     --lds-toast-border-color: color-mix(
         in srgb,
-        var(--color-lds-badge-secondary-border) 38%,
-        var(--color-lds-toast-border)
+        var(--color-lds-badge-secondary-border) 28%,
+        transparent
     );
 }
 
 .lds-toast--tertiary {
     --lds-toast-accent: var(--color-lds-badge-tertiary-content);
+    --lds-toast-bg: color-mix(in srgb, var(--md-sys-color-tertiary) 11%, transparent);
     --lds-toast-border-color: color-mix(
         in srgb,
-        var(--color-lds-badge-tertiary-border) 38%,
-        var(--color-lds-toast-border)
+        var(--color-lds-badge-tertiary-border) 28%,
+        transparent
     );
 }
 
 .lds-toast--error {
     --lds-toast-accent: var(--color-lds-badge-error-content);
+    --lds-toast-bg: color-mix(in srgb, var(--md-sys-color-error) 11%, transparent);
     --lds-toast-border-color: color-mix(
         in srgb,
-        var(--color-lds-badge-error-border) 48%,
-        var(--color-lds-toast-border)
+        var(--color-lds-badge-error-border) 34%,
+        transparent
     );
 }
 
