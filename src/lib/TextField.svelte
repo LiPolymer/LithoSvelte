@@ -212,21 +212,21 @@
           type="button"
           class="lds-text-field__step-button"
           tabindex="-1"
-          aria-label={stepUpLabel}
+          aria-label={stepDownLabel}
           onmousedown={(event) => event.preventDefault()}
-          onclick={() => handleStep('up')}
+          onclick={() => handleStep('down')}
         >
-          <Icon name="chevron-up" size="0.68rem" />
+          <Icon name="dash" size="var(--lds-field-icon-size)" />
         </button>
         <button
           type="button"
           class="lds-text-field__step-button"
           tabindex="-1"
-          aria-label={stepDownLabel}
+          aria-label={stepUpLabel}
           onmousedown={(event) => event.preventDefault()}
-          onclick={() => handleStep('down')}
+          onclick={() => handleStep('up')}
         >
-          <Icon name="chevron-down" size="0.68rem" />
+          <Icon name="plus" size="var(--lds-field-icon-size)" />
         </button>
       </span>
     {/if}

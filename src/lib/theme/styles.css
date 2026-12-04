@@ -4931,61 +4931,8 @@
 .lds-text-field__stepper {
     display: inline-flex;
     flex: none;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 0.05rem;
-}
-
-.lds-text-field__step-button {
-    display: inline-flex;
-    width: 1.2rem;
-    height: 0.82rem;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    border: 0;
-    border-radius: var(--lds-shape-pressed);
-    outline: 0;
-    color: var(--md-sys-color-on-surface-variant);
-    background: transparent;
-    cursor: pointer;
-    transition:
-            border-radius var(--lds-motion-duration-fast)
-                var(--lds-motion-easing-shape),
-            background-color var(--lds-motion-duration-fast)
-                var(--lds-motion-easing-state),
-            color var(--lds-motion-duration-fast)
-                var(--lds-motion-easing-state),
-            transform var(--lds-motion-duration-fast)
-                var(--lds-motion-easing-spring);
-}
-
-.lds-text-field__step-button:hover {
-    border-radius: var(--lds-shape-hover-compact);
-    color: var(--md-sys-color-on-surface);
-    background: var(--color-lds-state-hover);
-}
-
-.lds-text-field__step-button:active {
-    border-radius: var(--lds-shape-pressed);
-    transform: scale(0.9);
-}
-
-[data-lds-density='compact'] .lds-text-field__step-button {
-    width: 1.05rem;
-    height: 0.72rem;
-}
-
-[data-lds-device='phone'] .lds-text-field__stepper {
-    flex-direction: row;
-    gap: 0.15rem;
-}
-
-[data-lds-device='phone'] .lds-text-field__step-button {
-    width: 2rem;
-    height: 2rem;
-    border-radius: var(--lds-shape-rest);
+    gap: 0.1rem;
 }
 
 .lds-text-field__affix {
@@ -4999,7 +4946,8 @@
     user-select: none;
 }
 
-.lds-text-field__clear {
+.lds-text-field__clear,
+.lds-text-field__step-button {
     display: inline-flex;
     flex: none;
     width: var(--lds-field-toggle-size);
@@ -5024,18 +4972,21 @@
                 var(--lds-motion-easing-spring);
 }
 
-.lds-text-field__clear:hover {
+.lds-text-field__clear:hover,
+.lds-text-field__step-button:hover {
     border-radius: var(--lds-shape-hover-compact);
     color: var(--md-sys-color-on-surface);
     background: var(--color-lds-state-hover);
 }
 
-.lds-text-field__clear:active {
+.lds-text-field__clear:active,
+.lds-text-field__step-button:active {
     border-radius: var(--lds-shape-pressed);
     transform: scale(0.92);
 }
 
-.lds-text-field__clear:focus-visible {
+.lds-text-field__clear:focus-visible,
+.lds-text-field__step-button:focus-visible {
     outline: 0.1rem solid var(--color-lds-selection-focus-ring);
     outline-offset: 0.08rem;
 }
@@ -5404,7 +5355,7 @@
     --lds-tag-remove-size: var(--lds-control-min-height-touch);
 }
 
-:where(:root[data-lds-device='phone']) .lds-text-field__clear {
+:where(:root[data-lds-device='phone']) :is(.lds-text-field__clear, .lds-text-field__step-button) {
     width: 2rem;
     height: 2rem;
 }
@@ -5444,6 +5395,7 @@
     .lds-data-table__sort-button,
     .lds-field__control,
     .lds-text-field__clear,
+    .lds-text-field__step-button,
     .lds-tooltip,
     .lds-tooltip__surface,
     .lds-tooltip__clip,
