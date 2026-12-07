@@ -39,6 +39,7 @@ export { default as NavigationTree } from './NavigationTree.svelte'
 export { default as NavigationTreeItem } from './NavigationTreeItem.svelte'
 export { default as NavigationRail } from './NavigationRail.svelte'
 export { default as NavigationRailItem } from './NavigationRailItem.svelte'
+export { default as PanZoomStage } from './PanZoomStage.svelte'
 export { default as Popover } from './Popover.svelte'
 export { default as PopoverClose } from './PopoverClose.svelte'
 export { default as PrimaryButton } from './PrimaryButton.svelte'
@@ -46,6 +47,7 @@ export { default as Progress } from './Progress.svelte'
 export { default as Prose } from './Prose.svelte'
 export { default as Radio } from './Radio.svelte'
 export { default as RadioGroup } from './RadioGroup.svelte'
+export { default as ScrollFadeRow } from './ScrollFadeRow.svelte'
 export { default as Select } from './Select.svelte'
 export { default as Sparkline } from './Sparkline.svelte'
 export { default as Spinner } from './Spinner.svelte'
@@ -127,6 +129,23 @@ export type { NavigationTreeItemProps } from './NavigationTreeItem.svelte'
 export type { NavigationRailProps } from './NavigationRail.svelte'
 export type { NavigationRailItemProps } from './NavigationRailItem.svelte'
 export type {
+  PanZoomMouseButton,
+  PanZoomStageProps,
+} from './PanZoomStage.svelte'
+export {
+  clampPanZoomScale,
+  computePinchPanZoom,
+  computeWheelPanZoom,
+  zoomAtPoint,
+} from './panZoom'
+export type {
+  PanZoomPoint,
+  PanZoomTransform,
+  PinchPanZoomInput,
+  PointZoomInput,
+  WheelPanZoomInput,
+} from './panZoom'
+export type {
   PopoverInitialFocus,
   PopoverProps,
 } from './Popover.svelte'
@@ -143,6 +162,7 @@ export type {
   RadioGroupOrientation,
   RadioGroupProps,
 } from './RadioGroup.svelte'
+export type { ScrollFadeRowProps } from './ScrollFadeRow.svelte'
 export type { SelectProps } from './Select.svelte'
 export type { SparklineProps } from './Sparkline.svelte'
 export type {

@@ -43,6 +43,7 @@
   import TextFieldSection from './gallery/sections/TextFieldSection.svelte'
   import ToolbarSection from './gallery/sections/ToolbarSection.svelte'
   import TooltipSection from './gallery/sections/TooltipSection.svelte'
+  import ViewportSection from './gallery/sections/ViewportSection.svelte'
 
   function isGallerySectionId(value: string): value is GallerySectionId {
     return value in sectionById
@@ -416,6 +417,8 @@
     <FeedbackSection />
   {:else if id === 'split-pane'}
     <SplitPaneSection />
+  {:else if id === 'viewport'}
+    <ViewportSection />
   {/if}
 {/snippet}
 

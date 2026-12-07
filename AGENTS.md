@@ -94,6 +94,13 @@
   top-level destinations, and Tabs/Tab/TabPanel for peer views.
 - SplitPane is the resizable layout primitive for side-by-side or stacked work
   regions, with percentage binding and an accessible keyboard separator.
+- PanZoomStage is an interactive pan/zoom canvas container (`panZoom.ts` math
+  helpers) supporting wheel-at-cursor zoom with 1x snap, mouse drag, double-tap/
+  double-click 2x toggle, two-finger touch pinch+pan, bindable `scale`/`panX`/
+  `panY`, exported `reset()`, and a frosted 3×3 directional/zoom control pad.
+- ScrollFadeRow is a horizontal overflow container that suppresses native
+  scrollbars and applies dynamic CSS edge-gradient fade masks driven by RTL-safe
+  scroll position, ResizeObserver, and MutationObserver updates.
 - Compact floating actions and panels: Menu/MenuItem, MenuLabel, MenuSeparator,
   MenuSub (nested submenus), MenuCheckboxItem, MenuRadioGroup/MenuRadioItem,
   and generic non-menu Popover/PopoverClose.

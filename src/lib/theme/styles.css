@@ -3087,6 +3087,181 @@
     cursor: not-allowed;
 }
 
+/*pan zoom stage*/
+.lds-pan-zoom-stage {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-height: var(--lds-pan-zoom-min-height);
+    overflow: hidden;
+    border: 0.1rem solid var(--color-lds-pan-zoom-border);
+    border-radius: var(--lds-shape-rest);
+    background: var(--color-lds-pan-zoom-surface);
+    user-select: none;
+}
+
+.lds-pan-zoom-stage__viewport {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--lds-pan-zoom-padding);
+    cursor: grab;
+    touch-action: none;
+}
+
+.lds-pan-zoom-stage[data-pan-buttons='middle'] .lds-pan-zoom-stage__viewport {
+    cursor: default;
+}
+
+.lds-pan-zoom-stage__viewport[data-panning='true'] {
+    cursor: grabbing;
+}
+
+.lds-pan-zoom-stage__canvas {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform-origin: center center;
+    transition: transform var(--lds-motion-duration-fast)
+        var(--lds-motion-easing-state);
+    will-change: transform;
+}
+
+.lds-pan-zoom-stage__canvas[data-panning='true'] {
+    transition: none;
+}
+
+.lds-pan-zoom-stage__pad {
+    position: absolute;
+    inset-inline-end: var(--lds-pan-zoom-pad-offset);
+    inset-block-end: var(--lds-pan-zoom-pad-offset);
+    z-index: 5;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    grid-template-rows: repeat(3, auto);
+    gap: var(--lds-pan-zoom-pad-gap);
+    touch-action: manipulation;
+}
+
+.lds-pan-zoom-stage__cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lds-pan-zoom-stage__up {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.lds-pan-zoom-stage__zoom-in {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.lds-pan-zoom-stage__left {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.lds-pan-zoom-stage__reset {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.lds-pan-zoom-stage__right {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.lds-pan-zoom-stage__down {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+.lds-pan-zoom-stage__zoom-out {
+    grid-column: 3;
+    grid-row: 3;
+}
+
+:where(.lds-pan-zoom-stage__cell) .lds-icon-btn {
+    border: 0.08rem solid var(--color-lds-pan-zoom-pad-border);
+    background: var(--color-lds-pan-zoom-pad-surface);
+    -webkit-backdrop-filter: blur(var(--lds-tooltip-backdrop-blur));
+    backdrop-filter: blur(var(--lds-tooltip-backdrop-blur));
+    box-shadow: 0 0.15rem 0.5rem var(--color-lds-pan-zoom-pad-shadow);
+}
+
+/*scroll fade row*/
+.lds-scroll-fade-row {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: var(--lds-scroll-fade-gap, 0);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.lds-scroll-fade-row::-webkit-scrollbar {
+    display: none;
+}
+
+.lds-scroll-fade-row[data-fade-right='true'] {
+    -webkit-mask-image: linear-gradient(
+        to right,
+        #000 0,
+        #000 calc(100% - var(--lds-scroll-fade-end, 1.5rem)),
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to right,
+        #000 0,
+        #000 calc(100% - var(--lds-scroll-fade-end, 1.5rem)),
+        transparent 100%
+    );
+}
+
+.lds-scroll-fade-row[data-fade-left='true'] {
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 var(--lds-scroll-fade-start, 1rem),
+        #000 100%
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 var(--lds-scroll-fade-start, 1rem),
+        #000 100%
+    );
+}
+
+.lds-scroll-fade-row[data-fade-left='true'][data-fade-right='true'] {
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 var(--lds-scroll-fade-start, 1rem),
+        #000 calc(100% - var(--lds-scroll-fade-end, 1.5rem)),
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 var(--lds-scroll-fade-start, 1rem),
+        #000 calc(100% - var(--lds-scroll-fade-end, 1.5rem)),
+        transparent 100%
+    );
+}
+
 /*navigation tree*/
 .lds-navigation-tree,
 .lds-navigation-tree__group {
@@ -5541,7 +5716,8 @@
     .lds-dialog,
     .lds-dialog__reveal,
     .lds-split-pane__separator::before,
-    .lds-split-pane__separator::after {
+    .lds-split-pane__separator::after,
+    .lds-pan-zoom-stage__canvas {
         transition: none;
     }
 

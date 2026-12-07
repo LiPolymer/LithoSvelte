@@ -150,6 +150,12 @@
     --lds-split-pane-divider-inset: 0.45rem;
     --lds-split-pane-grip-length: 1.5rem;
     --lds-split-pane-grip-thickness: 0.25rem;
+    --lds-pan-zoom-min-height: 18rem;
+    --lds-pan-zoom-padding: 1rem;
+    --lds-pan-zoom-pad-offset: 0.75rem;
+    --lds-pan-zoom-pad-gap: 0.25rem;
+    --lds-scroll-fade-start: 1rem;
+    --lds-scroll-fade-end: 1.5rem;
     --lds-navigation-tree-padding: 0.2rem;
     --lds-navigation-tree-item-min-height: 1.875rem;
     --lds-navigation-tree-item-padding-block: 0;
@@ -477,6 +483,10 @@
     --lds-split-pane-divider-inset: 0.35rem;
     --lds-split-pane-grip-length: 1.25rem;
     --lds-split-pane-grip-thickness: 0.2rem;
+    --lds-pan-zoom-min-height: 15rem;
+    --lds-pan-zoom-padding: 0.75rem;
+    --lds-pan-zoom-pad-offset: 0.55rem;
+    --lds-pan-zoom-pad-gap: 0.15rem;
 
     --lds-navigation-tree-padding: 0.15rem;
     --lds-navigation-tree-item-min-height: 1.625rem;
@@ -716,6 +726,12 @@
     --color-lds-split-pane-divider-hover: color-mix(in srgb, var(--md-sys-color-primary) 38%, transparent);
     --color-lds-split-pane-divider-active: var(--md-sys-color-primary);
     --color-lds-split-pane-focus-ring: var(--color-lds-selection-focus-ring);
+
+    --color-lds-pan-zoom-surface: var(--color-lds-split-pane-surface);
+    --color-lds-pan-zoom-border: var(--color-lds-split-pane-border);
+    --color-lds-pan-zoom-pad-surface: var(--color-lds-menu-surface);
+    --color-lds-pan-zoom-pad-border: var(--color-lds-menu-border);
+    --color-lds-pan-zoom-pad-shadow: var(--color-lds-menu-shadow);
 
     --color-lds-navigation-surface: var(--color-lds-list-surface);
     --color-lds-navigation-border: var(--color-lds-list-border);

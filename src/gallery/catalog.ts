@@ -19,6 +19,7 @@ export type GallerySectionId =
   | 'dialog'
   | 'feedback'
   | 'split-pane'
+  | 'viewport'
 
 export type GalleryGroupId =
   | 'general'
@@ -291,6 +292,17 @@ export const gallerySections: readonly GallerySectionMeta[] = [
     summary: '水平与垂直可调分割区域。',
     components: ['SplitPane'],
   },
+  {
+    id: 'viewport',
+    index: '20',
+    group: 'overlays',
+    groupLabel: '浮层与布局',
+    title: '视口与滚动容器',
+    navLabel: '视口与滚动',
+    icon: 'expand',
+    summary: '可平移缩放画布舞台与水平溢出渐隐行。',
+    components: ['PanZoomStage', 'ScrollFadeRow'],
+  },
 ] as const
 
 export const galleryGroups: readonly GalleryGroupMeta[] = [
@@ -322,7 +334,7 @@ export const galleryGroups: readonly GalleryGroupMeta[] = [
     id: 'overlays',
     label: '浮层与布局',
     icon: 'sidebar',
-    items: ['menu', 'popover', 'dialog', 'feedback', 'split-pane'],
+    items: ['menu', 'popover', 'dialog', 'feedback', 'split-pane', 'viewport'],
   },
 ] as const
 
