@@ -5,7 +5,10 @@
 <script lang="ts">
   import { tick, type Snippet } from 'svelte'
   import FloatingLayer from './internal/overlay/FloatingLayer.svelte'
-  import type { FloatingPlacement } from './internal/overlay'
+  import {
+    isRestoringOverlayFocus,
+    type FloatingPlacement,
+  } from './internal/overlay'
 
   export type TooltipPlacement = FloatingPlacement
 
@@ -232,6 +235,14 @@
       scheduleShow(target, 'pointer')
     }
 
+    function isKeyboardFocusVisible(target: HTMLElement): boolean {
+      try {
+        return target.matches(':focus-visible')
+      } catch {
+        return true
+      }
+    }
+
     function handlePointerOut(event: PointerEvent) {
       if (
         event.relatedTarget instanceof Node &&
@@ -242,7 +253,7 @@
 
       pointerInside = false
       suppressPointerFocus = false
-      if (!focusInside) hide()
+      if (!focusInside || openedBy !== 'focus') hide()
     }
 
     function handlePointerDown(event: PointerEvent) {
@@ -259,9 +270,15 @@
       if (!target) return
 
       focusInside = true
-      if (!suppressPointerFocus) {
-        scheduleShow(target, 'focus', true)
+      if (
+        suppressPointerFocus ||
+        isRestoringOverlayFocus(target) ||
+        !isKeyboardFocusVisible(target)
+      ) {
+        return
       }
+
+      scheduleShow(target, 'focus', true)
     }
 
     function handleFocusOut(event: FocusEvent) {

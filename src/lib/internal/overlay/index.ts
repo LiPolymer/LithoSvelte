@@ -8,6 +8,10 @@ export type {
   FloatingPosition,
   FloatingPositionOptions,
 } from './floating'
+export {
+  isRestoringOverlayFocus,
+  restoreOverlayFocus,
+} from './overlayStack'
 export type {
   OverlayDismissDetails,
   OverlayDismissReason,

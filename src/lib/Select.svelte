@@ -4,6 +4,7 @@
   import FieldShell from './FieldShell.svelte'
   import Icon from './Icon.svelte'
   import ListboxPopup from './ListboxPopup.svelte'
+  import { restoreOverlayFocus } from './internal/overlay'
   import type { ListboxOption, ListboxValue } from './listbox'
 
   type ButtonEventOf<T extends Event> = T & {
@@ -263,7 +264,7 @@
     value = option.value
     closeList()
     onvaluechange?.(option.value)
-    triggerElement?.focus()
+    restoreOverlayFocus(triggerElement)
     void notifyNativeChange()
   }
 

@@ -4,6 +4,7 @@
   import FieldShell from './FieldShell.svelte'
   import Icon from './Icon.svelte'
   import ListboxPopup from './ListboxPopup.svelte'
+  import { restoreOverlayFocus } from './internal/overlay'
   import type { ListboxOption, ListboxValue } from './listbox'
 
   type InputEventOf<T extends Event> = T & {
@@ -226,7 +227,7 @@
     query = option.label
     closeList()
     onvaluechange?.(option.value)
-    inputElement?.focus()
+    restoreOverlayFocus(inputElement)
   }
 
   function handleFocus(event: InputEventOf<FocusEvent>) {

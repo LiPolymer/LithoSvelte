@@ -7,7 +7,10 @@
     FloatingAlign,
     FloatingPlacement,
   } from './internal/overlay/floating'
-  import type { OverlayDismissDetails } from './internal/overlay/overlayStack'
+  import {
+    restoreOverlayFocus,
+    type OverlayDismissDetails,
+  } from './internal/overlay/overlayStack'
   import {
     setPopoverContext,
     type PopoverOpenChangeDetails,
@@ -242,7 +245,7 @@
           restoreFocusAfterClose &&
           triggerElement?.isConnected
         ) {
-          triggerElement.focus()
+          restoreOverlayFocus(triggerElement)
           restoreFocusAfterClose = false
         }
       })
@@ -342,7 +345,7 @@
               restoreFocusAfterClose &&
               triggerElement?.isConnected
             ) {
-              triggerElement.focus()
+              restoreOverlayFocus(triggerElement)
               restoreFocusAfterClose = false
             }
           })

@@ -26,9 +26,35 @@ type OverlayEntry = {
 
 const entries: OverlayEntry[] = []
 let nextId = 0
+let restoredFocusTarget: HTMLElement | null = null
 let bodyStyleBeforeLock:
   | { overflow: string; paddingRight: string }
   | undefined
+
+export function restoreOverlayFocus(
+  target: HTMLElement | null | undefined,
+  options?: FocusOptions,
+) {
+  if (!target?.isConnected) return
+
+  restoredFocusTarget = target
+  try {
+    target.focus(options)
+  } finally {
+    if (restoredFocusTarget === target) {
+      restoredFocusTarget = null
+    }
+  }
+}
+
+export function isRestoringOverlayFocus(target: HTMLElement): boolean {
+  if (!restoredFocusTarget) return false
+  return (
+    restoredFocusTarget === target ||
+    restoredFocusTarget.contains(target) ||
+    target.contains(restoredFocusTarget)
+  )
+}
 
 function topmostEntry() {
   return entries[entries.length - 1]
@@ -140,7 +166,8 @@ export function registerOverlay(
         options.restoreFocus &&
         entry.returnFocusTo?.isConnected
       ) {
-        queueMicrotask(() => entry.returnFocusTo?.focus())
+        const target = entry.returnFocusTo
+        queueMicrotask(() => restoreOverlayFocus(target))
       }
     },
   }

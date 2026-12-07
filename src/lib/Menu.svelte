@@ -7,7 +7,10 @@
     FloatingAlign,
     FloatingPlacement,
   } from './internal/overlay/floating'
-  import type { OverlayDismissDetails } from './internal/overlay/overlayStack'
+  import {
+    restoreOverlayFocus,
+    type OverlayDismissDetails,
+  } from './internal/overlay/overlayStack'
   import {
     setMenuContext,
     type MenuOpenChangeDetails,
@@ -265,7 +268,7 @@
     if (restoreFocus) {
       queueMicrotask(() => {
         if (!open && restoreFocusAfterClose && triggerElement?.isConnected) {
-          triggerElement.focus()
+          restoreOverlayFocus(triggerElement)
           restoreFocusAfterClose = false
         }
       })
@@ -495,7 +498,7 @@
         closing = true
         queueMicrotask(() => {
           if (!open && restoreFocusAfterClose && triggerElement?.isConnected) {
-            triggerElement.focus()
+            restoreOverlayFocus(triggerElement)
             restoreFocusAfterClose = false
           }
         })
