@@ -2677,6 +2677,7 @@
 /*badge*/
 .lds-badge {
     display: inline-flex;
+    box-sizing: border-box;
     min-height: var(--lds-badge-min-height);
     max-width: 100%;
     align-items: center;
@@ -2688,7 +2689,7 @@
     color: var(--lds-badge-content);
     font-size: var(--lds-badge-font-size);
     font-weight: 500;
-    line-height: 1;
+    line-height: 1.25;
     vertical-align: middle;
     white-space: nowrap;
     transition:
@@ -2746,6 +2747,8 @@
 
 .lds-badge__content {
     min-width: 0;
+    padding-block: 0.12em;
+    margin-block: -0.12em;
     overflow: hidden;
     text-overflow: ellipsis;
 }
@@ -2763,7 +2766,7 @@
     color: var(--lds-badge-content);
     font-size: var(--lds-tag-font-size);
     font-weight: 500;
-    line-height: 1;
+    line-height: 1.25;
     vertical-align: middle;
     white-space: nowrap;
     transition:
@@ -2804,6 +2807,8 @@
 
 .lds-tag__content {
     min-width: 0;
+    padding-block: 0.12em;
+    margin-block: -0.12em;
     overflow: hidden;
     text-overflow: ellipsis;
 }

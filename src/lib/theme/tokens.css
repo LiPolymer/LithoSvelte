@@ -452,7 +452,7 @@
 
     --lds-badge-min-height: 1.125rem;
     --lds-badge-padding-inline: 0.2rem;
-    --lds-badge-padding-block: 0.2rem;
+    --lds-badge-padding-block: 0.075rem;
     --lds-badge-gap: 0.22rem;
     --lds-badge-icon-size: 0.6875rem;
     --lds-badge-font-size: 0.625rem;
