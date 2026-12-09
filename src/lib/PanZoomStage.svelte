@@ -386,7 +386,7 @@
     <div
       class="lds-pan-zoom-stage__canvas"
       data-panning={isPanning}
-      style={`transform: translate3d(${panX}px, ${panY}px, 0) scale(${scale});`}
+      style={`transform: translate(${panX}px, ${panY}px) scale(${scale});`}
     >
       {@render children()}
     </div>
